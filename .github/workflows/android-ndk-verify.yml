@@ -78,19 +78,26 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Set up Android SDK tools
-        uses: android-actions/setup-android@v3
-        with:
-          packages: platform-tools
       - name: Install Android SDK, NDK and CMake
         run: |
-          yes | sdkmanager --licenses >/dev/null || true
+          echo "=== Daftar paket cmake yang tersedia ==="
+          AVAILABLE_CMAKE="$(sdkmanager --list | grep -E '^[[:space:]]*cmake;' | sed 's/^[[:space:]]*//; s/[[:space:]|].*//' | sort -uV || true)"
+          echo "$AVAILABLE_CMAKE"
+          CMAKE_PKG="$(echo "$AVAILABLE_CMAKE" | grep '^cmake;3\.' | tail -n 1 || true)"
+          if [ -z "$CMAKE_PKG" ]; then
+            CMAKE_PKG="$(echo "$AVAILABLE_CMAKE" | tail -n 1)"
+          fi
+          if [ -z "$CMAKE_PKG" ]; then
+            echo "Tidak menemukan paket cmake di sdkmanager"
+            exit 1
+          fi
+          echo "Menginstal: $CMAKE_PKG"
           sdkmanager --install \
             "platform-tools" \
             "platforms;android-34" \
             "build-tools;34.0.0" \
             "ndk;27.2.12479018" \
-            "cmake;3.28.3"
+            "$CMAKE_PKG"
           echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
           echo "$ANDROID_HOME/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
