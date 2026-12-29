@@ -465,7 +465,9 @@ TEST(ModifierStack, DeterministicDagAndModifierStress) {
         EXPECT_TRUE(scene.validateHierarchy());
         for (NodeHandle candidate : nodes) {
             const BMesh* mesh = scene.evaluatedMesh(candidate);
-            if (mesh != nullptr) EXPECT_TRUE(mesh->validate(false).valid);
+            if (mesh != nullptr) {
+    EXPECT_TRUE(mesh->validate(false).valid);
+}
         }
     }
 }

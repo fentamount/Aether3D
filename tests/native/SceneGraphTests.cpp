@@ -210,7 +210,8 @@ TEST(BooleanArrangement, BvhBroadPhaseReducesCandidatesOnHighPolyMeshes) {
               << " quadraticPairs=" << quadraticPairs << '\n';
     BooleanResult difference = computeBoolean(a, b, BooleanOperation::Difference);
     EXPECT_TRUE(difference.ok) << difference.message;
-    if (difference.ok) EXPECT_TRUE(difference.mesh.validate(true).valid);
+   if (difference.ok) {
+    EXPECT_TRUE(difference.mesh.validate(true).valid);
 }
 
 TEST(Transform, QuatCompositionAxisAngleEulerAndSlerp) {
@@ -458,8 +459,9 @@ TEST(SceneGraph, RandomizedHierarchyOpsStress) {
         }
         EXPECT_TRUE(scene.validateHierarchy());
     }
-    for (NodeHandle old : handles)
-        if (scene.getNode(old) == nullptr) EXPECT_TRUE(old.valid());
+   if (scene.getNode(old) == nullptr) {
+    EXPECT_TRUE(old.valid());
+}
     scene.clearSelection();
     EXPECT_TRUE(scene.validateHierarchy());
 }
