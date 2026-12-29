@@ -216,7 +216,6 @@ TEST(BooleanArrangement, BvhBroadPhaseReducesCandidatesOnHighPolyMeshes) {
 }
 
 TEST(Transform, QuatCompositionAxisAngleEulerAndSlerp) {
-TEST(Transform, QuatCompositionAxisAngleEulerAndSlerp) {
     const float halfPi = 1.5707963267948966f;
     const Quat qx = Quat::fromAxisAngle({1.0f, 0.0f, 0.0f}, halfPi);
     const glm::vec3 rotated = qx.rotateVec({0.0f, 1.0f, 0.0f});
