@@ -1,0 +1,46 @@
+Aether3D — Stage 03B Test Results
+Date: 2026-12-29
+
+SUMMARY
+-------
+Legacy Stage 02 + Stage 03A tests: 153
+New Stage 03B tests:                14
+Total:                             167
+
+Release -O2:               167/167 PASS, 0 failures, EXIT_CODE 0
+Debug ASan/UBSan + LSan:   167/167 PASS, 0 failures, EXIT_CODE 0
+Sanitizer diagnostics:     0
+
+NEW STAGE 03B TEST CASES
+------------------------
+[ PASS ] GpuMeshCache.ActiveUvEmissionOptInAndLayerSwitching
+[ PASS ] ModifierStack.NonDestructiveBevelPreservesBaseMesh
+[ PASS ] ModifierStack.OrderedChainBevelThenBisectVsReorder
+[ PASS ] ModifierStack.NormalFilteredExtrudeAndInsetAndPoke
+[ PASS ] ModifierStack.LiveWorldSpaceBooleanTracksOperandTransform
+[ PASS ] ModifierStack.LiveBooleanHandlesParentHierarchyAndNegativeScaleOperand
+[ PASS ] ModifierStack.ChainedThreeNodeDagPropagationAndCaching
+[ PASS ] ModifierStack.CycleDetectionPreventsInfiniteLoop
+[ PASS ] ModifierStack.DestroyOperandNodeFailsGracefullyWithoutCrash
+[ PASS ] ModifierStack.FailSafeSkipsBrokenModifierAndContinuesStack
+[ PASS ] ModifierStack.ApplyTopModifierAndApplyAllModifiers
+[ PASS ] ModifierStack.RaycastAndWorldBoundsUseEvaluatedBooleanHole
+[ PASS ] ModifierStack.SceneGpuCacheEmitsActiveUvFromEvaluatedMesh
+[ PASS ] ModifierStack.DeterministicDagAndModifierStress
+
+COVERAGE NOTES
+--------------
+- Active UV emission is opt-in; the nullopt default continues to emit (0,0).
+- Modifier evaluation uses per-operation working copies and keeps the last valid
+  mesh when an operation fails, while continuing with later stack entries.
+- Boolean evaluation consumes evaluated operand geometry and supports relative
+  world transforms, including mirrored (negative determinant) operands.
+- Dependency evaluation is topological, cycle-checked, and cache-aware.
+- Scene bounds, GPU sync and ray picking consume evaluated geometry.
+- The raycast-hole fixture marks the cutter as non-selectable so the test
+  isolates picking against the target mesh's evaluated cutout rather than
+  selecting the separate cutter object.
+
+The full test executable was run in both verified host configurations. The
+pre-existing 153 test source files were not modified; see
+BUILD_VERIFICATION_Stage03B.txt for build flags and the protected-file audit.

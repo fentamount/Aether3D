@@ -1,0 +1,79 @@
+Aether3D Stage 02B-2 build verification
+DATE: 2026-12-28 (sandbox clock)
+g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+cmake version 3.28.3
+NINJA: 1.11.1
+Flags: -G Ninja -DAETHER_BUILD_TESTS=ON -Wall -Wextra -Werror
+
+OFFLINE (FALLBACK_DEPS=ON): build/test/warnings = 0 0 warnings=0
+ASAN+UBSAN (ON):            build/test/warnings = 0 0 warnings=0
+SANITIZER_REPORTS: 0
+FALLBACK_DEPS=OFF (FetchContent GLM 1.0.1, GoogleTest 1.15.2, needs network): build/test/warnings = 0 0 warnings=0
+
+Randomized invariant run (ASan/UBSan, offline shims, 60000 iterations):
+OK  ex0    5349
+OK  ex1    7287
+OK  ex2    5949
+OK  in3    7038
+OK  in4    1554
+OK  in5    5865
+OK  in6    6122
+OK  in7    6002
+NO INVARIANT VIOLATIONS
+
+--- offline build log ---
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++-14 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/v_rel
+[1/40] Scanning /tmp/verify/Aether3D/engine/engine_core/src/TouchInput.cpp for CXX dependencies
+[2/40] Generating CXX dyndep file engine/engine_core/CMakeFiles/engine_core.dir/CXX.dd
+[3/40] Scanning /tmp/verify/Aether3D/third_party/offline_shims/gtest_main.cpp for CXX dependencies
+[4/40] Generating CXX dyndep file CMakeFiles/gtest_main.dir/CXX.dd
+[5/40] Building CXX object engine/engine_core/CMakeFiles/engine_core.dir/src/TouchInput.cpp.o
+[6/40] Linking CXX static library engine/engine_core/libengine_core.a
+[7/40] Scanning /tmp/verify/Aether3D/engine/engine_geometry/src/Raycaster.cpp for CXX dependencies
+[8/40] Scanning /tmp/verify/Aether3D/engine/engine_geometry/src/BMesh.cpp for CXX dependencies
+[9/40] Scanning /tmp/verify/Aether3D/engine/engine_geometry/src/Triangulation.cpp for CXX dependencies
+[10/40] Building CXX object CMakeFiles/gtest_main.dir/third_party/offline_shims/gtest_main.cpp.o
+[11/40] Linking CXX static library libgtest_main.a
+[12/40] Scanning /tmp/verify/Aether3D/engine/engine_geometry/src/SpatialBVH.cpp for CXX dependencies
+[13/40] Scanning /tmp/verify/Aether3D/engine/engine_geometry/src/ModelingOps.cpp for CXX dependencies
+[14/40] Scanning /tmp/verify/Aether3D/engine/engine_geometry/src/ops/MeshCleanupOps.cpp for CXX dependencies
+[15/40] Scanning /tmp/verify/Aether3D/engine/engine_geometry/src/ops/InsetExtrudeOps.cpp for CXX dependencies
+[16/40] Generating CXX dyndep file engine/engine_geometry/CMakeFiles/engine_geometry.dir/CXX.dd
+[17/40] Scanning /tmp/verify/Aether3D/engine/engine_ui/src/ThumbZone.cpp for CXX dependencies
+[18/40] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/Raycaster.cpp.o
+[19/40] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/Triangulation.cpp.o
+[20/40] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/SpatialBVH.cpp.o
+[21/40] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/BMesh.cpp.o
+[22/40] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/ModelingOps.cpp.o
+[23/40] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/ops/MeshCleanupOps.cpp.o
+[24/40] Generating CXX dyndep file engine/engine_ui/CMakeFiles/engine_ui.dir/CXX.dd
+[25/40] Building CXX object engine/engine_ui/CMakeFiles/engine_ui.dir/src/ThumbZone.cpp.o
+[26/40] Linking CXX static library engine/engine_ui/libengine_ui.a
+[27/40] Scanning /tmp/verify/Aether3D/tests/native/RaycasterTests.cpp for CXX dependencies
+[28/40] Scanning /tmp/verify/Aether3D/tests/native/TouchInputTests.cpp for CXX dependencies
+[29/40] Scanning /tmp/verify/Aether3D/tests/native/GeometryTopologyTests.cpp for CXX dependencies
+[30/40] Scanning /tmp/verify/Aether3D/tests/native/ModelingOpsTests.cpp for CXX dependencies
+[31/40] Scanning /tmp/verify/Aether3D/tests/native/InsetExtrudeOpsTests.cpp for CXX dependencies
+[32/40] Generating CXX dyndep file tests/native/CMakeFiles/aether_native_tests.dir/CXX.dd
+[33/40] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/RaycasterTests.cpp.o
+[34/40] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/TouchInputTests.cpp.o
+[35/40] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/ops/InsetExtrudeOps.cpp.o
+[36/40] Linking CXX static library engine/engine_geometry/libengine_geometry.a
+[37/40] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/GeometryTopologyTests.cpp.o
+[38/40] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/ModelingOpsTests.cpp.o
+[39/40] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/InsetExtrudeOpsTests.cpp.o
+[40/40] Linking CXX executable tests/native/aether_native_tests

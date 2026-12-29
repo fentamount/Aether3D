@@ -1,0 +1,23 @@
+Stage 02C-3 build verification (2026-12-29)
+g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+cmake version 3.28.3
+ninja 1.11.1
+Flags: -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON; -Wall -Wextra -Werror
+Release: -O2 -DNDEBUG | build OK, warnings: 0 | 139/139, EXIT_CODE 0
+Debug: -fsanitize=address,undefined -fno-sanitize-recover=all, detect_leaks=1, full suite | build OK, warnings: 0 | 139/139, EXIT_CODE 0, no sanitizer diagnostics
+Count: 127 pre-existing + 12 Boolean = 139
+[boolean-stress] 45 operations: 275 ms Release, 16532 ms ASan/UBSan
+One-off fuzz (not in suite, Release): 1500 grid-aligned box pairs x 3 ops at scales 1.0, 0.1, 0.3 (13500 runs).
+Per scale: 4454 correct volume, 46 rejected as edge/vertex pinch, 0 wrong volume.
+Upstream (OFF) and Android NDK builds: not run.
+
+Files differing from Aether3D-Stage02C2B-source.zip:
+  Files /home/claude/orig/Aether3D/ARCHITECTURE_STATE.md and ./ARCHITECTURE_STATE.md differ
+  Only in .: BUILD_VERIFICATION_Stage02C3.txt
+  Only in .: TEST_RESULTS_Stage02C3.txt
+  Files /home/claude/orig/Aether3D/engine/engine_geometry/CMakeLists.txt and ./engine/engine_geometry/CMakeLists.txt differ
+  Only in ./engine/engine_geometry/include/aether/geometry: BooleanOps.hpp
+  Only in ./engine/engine_geometry/src/ops: BooleanOps.cpp
+  Only in ./tests/native: BooleanOpsTests.cpp
+  Files /home/claude/orig/Aether3D/tests/native/CMakeLists.txt and ./tests/native/CMakeLists.txt differ
+  (this file)

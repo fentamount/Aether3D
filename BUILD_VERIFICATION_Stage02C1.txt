@@ -1,0 +1,79 @@
+Aether3D — Stage 02C-1 Build Verification
+Date: 2026-12-28
+Source base: Aether3D-Stage02B4-source.zip
+Stage: Incremental Per-Face GPU Mesh Cache + Exact Arithmetic & Geometric Predicates
+
+Execution policy
+- No baseline build was run before edits.
+- Added GpuMeshCache.hpp/.cpp, ExactPredicates.hpp/.cpp, and CacheAndPredicatesTests.cpp.
+- Registered the two new library sources and the new native test source in CMake.
+- BMesh was changed only for a separate topology revision and const resolve overloads. BMeshTransaction snapshots/restores the topology revision.
+- All protected Stage 02B operator/test sources were compared byte-for-byte with the source archive. All 10 listed source/test files are unchanged (the request called them 9 but listed 10).
+
+Environment
+- GCC/G++: 14.2.0
+- CMake: 3.31.6
+- Ninja: 1.12.1
+- Host: x86-64 Linux sandbox
+- C++ standard: C++20
+
+Release / optimized fallback build
+Command:
+  cmake -S . -B build-stage02c1-o2 -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror -O2' \
+    -DCMAKE_CXX_FLAGS_RELEASE='-O2 -DNDEBUG'
+  cmake --build build-stage02c1-o2 -j4
+  ./build-stage02c1-o2/tests/native/aether_native_tests
+
+Result:
+- Configure: PASS
+- Build: PASS; -Wall -Wextra -Werror; zero warnings
+- ExactPredicates.cpp compile mode: optimized -O2, no -ffast-math
+- Native tests: 112, 0 failures
+- Test process exit code: 0
+
+Debug ASan/UBSan fallback build
+Command:
+  cmake -S . -B build-stage02c1-asan -G Ninja \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer -O1 -g' \
+    -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined' \
+    -DCMAKE_SHARED_LINKER_FLAGS='-fsanitize=address,undefined'
+  cmake --build build-stage02c1-asan -j8
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+    UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+    ./build-stage02c1-asan/tests/native/aether_native_tests
+
+Result:
+- Configure: PASS
+- Build: PASS; -Wall -Wextra -Werror
+- AddressSanitizer: PASS
+- ASan leak detection (detect_leaks=1): PASS; no diagnostics
+- UndefinedBehaviorSanitizer: PASS; no diagnostics
+- Native tests: 112, 0 failures
+- Test process exit code: 0
+
+Upstream dependency mode (pending)
+Attempted command:
+  cmake -S . -B build-stage02c1-upstream -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=OFF \
+    -DCMAKE_CXX_FLAGS='-Werror'
+
+Result:
+- Configure stopped during FetchContent while cloning GLM tag 1.0.1.
+- Error: Could not resolve host: github.com
+- Upstream GLM 1.0.1 / GoogleTest 1.15.2 compile and tests were not run. This is pending network access, not recorded as a pass or source-code failure.
+
+Not run
+- Android NDK/Gradle compilation, Android ABI validation, GPU upload integration, and physical-device frame-time profiling were not run.
+
+Notes
+- Existing DirtyMeshCache full builder initializes GPUVertex::uv to zero; GpuMeshCache mirrors that output for strict compatibility. Loop UV layers are included in per-face signatures, but UV emission remains limited by the existing canonical full-builder behavior.
+- Triangle-triangle side/orientation decisions use exact predicate signs. Constructed transversal intersection coordinates use double interpolation; this stage does not yet implement exact rational/expansion-coordinate mesh construction.

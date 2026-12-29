@@ -1,0 +1,80 @@
+Aether3D — Stage 03B Build Verification
+Date: 2026-12-29
+
+SCOPE
+-----
+Host build using bundled offline fallback dependencies:
+  GCC 14.2.0
+  CMake 3.31.6
+  Ninja 1.12.1
+  AETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+
+RELEASE (-O2)
+-------------
+Configure:
+  cmake -S . -B /mnt/data/aether3d-stage03b-build-release -G Ninja \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_FLAGS_RELEASE='-O2 -DNDEBUG -Wall -Wextra -Werror'
+
+Build:
+  cmake --build /mnt/data/aether3d-stage03b-build-release
+  Result: SUCCESS (exit code 0)
+
+Full native test suite:
+  /mnt/data/aether3d-stage03b-build-release/tests/native/aether_native_tests
+  Result: 167 tests, 0 failures
+  PASS records: 167
+  EXIT_CODE: 0
+
+DEBUG + ASan/UBSan + LSan
+-------------------------
+Configure:
+  cmake -S . -B /mnt/data/aether3d-stage03b-build-asan-noscan -G Ninja \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
+    -DCMAKE_CXX_FLAGS_DEBUG='-O0 -g0 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer' \
+    -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined'
+
+Build:
+  cmake --build /mnt/data/aether3d-stage03b-build-asan-noscan
+  Result: SUCCESS (exit code 0)
+
+Full native test suite:
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+    /mnt/data/aether3d-stage03b-build-asan-noscan/tests/native/aether_native_tests
+  Result: 167 tests, 0 failures
+  PASS records: 167
+  EXIT_CODE: 0
+  Diagnostics: no AddressSanitizer errors, no UBSan runtime errors,
+               no LeakSanitizer reports.
+
+BYTE-FOR-BYTE PROTECTED SOURCE AUDIT
+------------------------------------
+Baseline: Aether3D-Stage03A-source.zip
+Comparison: SHA-256 of all protected files against the extracted Stage 03B tree.
+  Protected files checked: 32
+  Missing files:            0
+  Changed files:            0
+
+The checked set includes BMesh.hpp/.cpp, SlotPool.hpp, Transform.hpp/.cpp,
+ModelingOps.cpp, the geometry operator sources under engine_geometry/src/ops/,
+all pre-existing tests/native/*.cpp (including SceneGraphTests.cpp), and every
+file under third_party/offline_shims/.
+
+RELEASE ARTIFACT
+----------------
+The source archive is packaged separately without build directories:
+  Aether3D-Stage03B-source.zip
+Archive integrity check: `unzip -t Aether3D-Stage03B-source.zip` — PASS (No errors detected in compressed data). The ZIP contains source, documentation and tests only; generated build directories are excluded.
+
+LIMITATIONS
+-----------
+AETHER_USE_BUNDLED_FALLBACK_DEPS=OFF (upstream GLM/GoogleTest dependency mode)
+and Android NDK/Gradle/device builds were not run. No claim is made for those
+configurations. Debug uses -g0 as recorded above; sanitizers were enabled and
+ran against the complete 167-test executable.

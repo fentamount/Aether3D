@@ -1,0 +1,11 @@
+Stage 02A-1.5 clean offline host verification
+Compiler: GCC/G++ 14.2.0
+CMake: 3.31.6
+Ninja: 1.12.1
+Flags: -Wall -Wextra -Werror
+Configure: cmake -S . -B build-release-check -G Ninja -DAETHER_BUILD_TESTS=ON -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON -DCMAKE_CXX_COMPILER=g++ -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror'
+Build: cmake --build build-release-check -j2
+Test: ./build-release-check/tests/native/aether_native_tests
+Result: 20 tests, 0 failures
+EXIT_CODE: 0
+Android NDK/Gradle/device validation: NOT RUN

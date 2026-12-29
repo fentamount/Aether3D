@@ -1,0 +1,75 @@
+Aether3D Stage 03A — Build Verification
+Date: 2026-12-29
+Compiler: GCC/G++ 14.2.0 (Debian 14.2.0-19)
+CMake: 3.31.6
+Ninja: 1.12.1
+Platform: Linux x86_64 host
+Dependency mode: AETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+Baseline build: deliberately skipped per Stage 03A execution instruction.
+
+1) Release -O2 / strict warnings
+---------------------------------
+Configure:
+cmake -S . -B build-stage03a-release -G Ninja \
+  -DAETHER_BUILD_TESTS=ON \
+  -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DCMAKE_CXX_COMPILER=g++ \
+  '-DCMAKE_CXX_FLAGS_RELEASE=-O2 -DNDEBUG -Wall -Wextra -Werror'
+
+Build:
+cmake --build build-stage03a-release -j16
+
+Result: BUILD PASS, no compiler warnings, EXIT_CODE: 0.
+Test command:
+./build-stage03a-release/tests/native/aether_native_tests
+Result: 153 tests, 0 failures, EXIT_CODE: 0.
+
+Effective Release flags verified from CMakeCache:
+-O2 -DNDEBUG -Wall -Wextra -Werror
+
+2) Debug + ASan / UBSan / leak detection
+---------------------------------------
+Configure flags:
+CMAKE_BUILD_TYPE=Debug
+CMAKE_CXX_FLAGS="-O1 -g -Wall -Wextra -Werror -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+AETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+
+Build:
+cmake --build build-stage03a-asan -j16
+
+Test command:
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:strict_string_checks=1 \
+UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+./build-stage03a-asan/tests/native/aether_native_tests
+
+Result: BUILD PASS; 153 tests, 0 failures; no AddressSanitizer, LeakSanitizer,
+or UndefinedBehaviorSanitizer diagnostics; EXIT_CODE: 0.
+
+3) Broad-phase measurement
+--------------------------
+Fixture: two tessellated boxes, 300 source triangles per mesh.
+AABB BVH candidatePairs: 216
+Quadratic inputTrisA * inputTrisB: 90,000
+Reduction: 416.67x fewer candidate pairs (0.24% of quadratic pairs retained).
+The 216-pair result is sorted by (triA, triB) before the exact arrangement phase.
+Arrangement audit and Boolean Difference closed-manifold validation passed.
+
+4) Protected source integrity
+-----------------------------
+Compared the current tree byte-for-byte with Aether3D-Stage02C3-source.zip:
+- 9 protected legacy operator implementation sources.
+- 10 existing native test .cpp sources from the archive (all pre-existing tests).
+- 9 files under third_party/offline_shims/.
+Total: 28 protected files checked; 0 mismatches; BYTE_FOR_BYTE: PASS.
+`tests/native/CMakeLists.txt` was intentionally modified only to register the new suite
+and link aether_scene. `engine/CMakeLists.txt` was intentionally modified to register
+engine_scene. Existing operator and test source contents were not edited.
+
+5) Dependency / platform limits
+--------------------------------
+Upstream dependency mode (AETHER_USE_BUNDLED_FALLBACK_DEPS=OFF) was not verified:
+upstream GLM / GoogleTest / VMA sources are not installed in the execution image, and
+FetchContent cannot retrieve GitHub dependencies in this environment. Offline shim
+mode ON is the configuration used for both successful builds above.
+Android NDK/Gradle and physical-device tests were not run.

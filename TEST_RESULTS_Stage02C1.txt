@@ -1,0 +1,275 @@
+Aether3D — Stage 02C-1 Test Results
+Date: 2026-12-28
+Target: aether_native_tests
+
+FINAL RESULT — RELEASE / -O2 FALLBACK
+  112 tests, 0 failures
+  EXIT_CODE: 0
+
+FINAL RESULT — DEBUG + ASan/UBSan + LEAK DETECTION
+  112 tests, 0 failures
+  EXIT_CODE: 0
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+  No sanitizer diagnostics.
+
+Composition
+  98 tests retained from Stage 02B-4
+  14 new Stage 02C-1 tests
+
+New Stage 02C-1 cases
+  1.  GpuMeshCache.FullSyncMatchesBMeshIndexedOutputOnCubeAndNgon
+  2.  GpuMeshCache.SingleVertexEditRetriangulatesOnlyAdjacentFaces
+  3.  GpuMeshCache.SyncMarkedDirtyFastPathMatchesFullSync
+  4.  GpuMeshCache.HandlesTopologyEditsHandleReuseAndTransactionRollback
+  5.  GpuMeshCache.EmptyMeshAndInvalidateResetCleanly
+  6.  ExactPredicates.Orient2dNearCollinearAndDegenerateStress
+  7.  ExactPredicates.Orient3dNearCoplanarAndTetrahedronSymmetry
+  8.  ExactPredicates.PointInTriangle2dInteriorEdgeVertexOutside
+  9.  ExactPredicates.SegmentsIntersect2dProperTouchCollinearDisjoint
+ 10.  ExactPredicates.TriTriDisjointAndTransversalSegment
+ 11.  ExactPredicates.TriTriVertexOnPlaneAndEdgeTouching
+ 12.  ExactPredicates.TriTriCoplanarOverlapTouchAndDisjoint
+ 13.  ExactPredicates.TriTriNearCoplanarThinWedgeRobustness
+ 14.  ExactPredicates.RandomizedSymmetryAndConsistencyStress
+
+Coverage notes
+- GpuMeshCache compares its packed indexed output with DirtyMeshCache on a cube and concave pentagon N-gon.
+- A 32x32 quad grid verifies 4 incident faces retriangulated and 1020 reused after one interior vertex edit.
+- The dirty-face path verifies the same 4/1020 counts and output equivalence to a full build. Stable-sized face chunks are written directly into the original packed ranges.
+- Face slot reuse with a new generation, poke topology edits, transaction rollback, stale-face ranges, empty mesh and invalidate are covered.
+- Expansion primitives, near-collinear orient2d and near-coplanar orient3d, 24 tetrahedron permutations, point-in-triangle, proper/improper segment intersections, coplanar triangle relations, transversal segment/point cases, near-coplanar wedge and 500 deterministic triangle-pair symmetry/permutation checks are covered.
+
+Stress
+- ExactPredicates.RandomizedSymmetryAndConsistencyStress: 500 deterministic triangle pairs, mixing general, coplanar, shared-edge, shared-vertex and integer-grid cases.
+- All relation-symmetry, cyclic-permutation and finite-output assertions passed.
+
+Full native test output (Release / -O2)
+[ PASS ] Raycaster.HitsFrontFaceOfAabb
+[ PASS ] Raycaster.RejectsParallelRayOutsideSlab
+[ PASS ] UI.PlacesRightHandedMenuInsideSafeArea
+[ PASS ] TouchInput.FirstSinglePointerIsSelect
+[ PASS ] TouchInput.TwoPointersProducePinchScale
+[ PASS ] BMesh.BuildsRadialCyclesForQuad
+[ PASS ] BMesh.ExtrudeFaceCreatesClosedPrism
+[ PASS ] Triangulation.EarClipsPentagon
+[ PASS ] DirtyCache.RebuildsAfterVertexEdit
+[ PASS ] BevelOptions.RejectsInvalidSegments
+[ PASS ] BVH.RayHitsTriangle
+[ PASS ] PoolAllocator.RecyclesSlotsWithoutGrowthAndRejectsStaleHandles
+[ PASS ] EulerOps.SplitEdgePreservesManifoldAndInterpolatesUV
+[ PASS ] TopologyV2.DetectsWindingConflictAndFixesWithRecalcNormals
+[ PASS ] TopologyV2.ClassifiesBoundaryManifoldAndNonManifoldEdges
+[ PASS ] Transaction.RollbackRestoresStateAndRevision
+[ PASS ] Transaction.RollbackPreservesExactHandlesGenerationsAndFreeList
+[ PASS ] Winding.FlipInPlacePreservesFaceLoopHandlesAndUVs
+[ PASS ] EulerOps.JoinEdgeKillVertOnManifoldFacesRestoresQuad
+[ PASS ] EulerOps.JoinEdgeKillVertRejectsDegenerateTriangleSafely
+[ PASS ] BevelProfile.SuperellipseEndpointsAndProfileVariation
+[ PASS ] BevelStage02A2a1.EmptySelectionIsRejected
+[ PASS ] BevelStage02A2a1.StaleHandleIsRejectedWithoutMutation
+[ PASS ] BevelStage02A2a1.ClosedManifoldSingleEdgeBuildsValence3Bevel
+[ PASS ] BevelStage02A2a1.BoundaryEdgeIsRejectedAndRollsBack
+[ PASS ] Bevel.SingleEdgeCubeGeometryAndEuler
+[ PASS ] Bevel.PreservesUVWeightsAndRebuildsGpuMesh
+[ PASS ] Bevel.GeometricProfileCurveVariation
+[ PASS ] Bevel.OneWayValenceFourTerminalCap
+[ PASS ] Bevel.CoplanarValenceFourRejectsCleanly
+[ PASS ] Bevel.BatchDisjointEdgesSharingFace
+[ PASS ] Bevel.TwoWayMiterAdjacentCubeEdges
+[ PASS ] Bevel.TwoWayStraightChainAcrossValenceFour
+[ PASS ] Bevel.TwoWayClosedTopRingCube
+[ PASS ] Bevel.SelfIntersectionGuardRejectsExtremeConcaveOverlap
+[ PASS ] Bevel.FullCubeAllEdges
+[ PASS ] Bevel.PentagonalPrismAllEdges
+[ PASS ] Bevel.FourWayCornerOctahedron
+[ PASS ] Bevel.MixedThreeWayCornerAndOneWayTerminals
+[ PASS ] Bevel.ClampOverlapPreventsInversionOnCubeAllEdges
+[ PASS ] Bevel.ClampOverlapFixesExtremeConcaveMultiEdge
+[ PASS ] Bevel.OpenBoundaryFlatAndFoldedSheet
+[ PASS ] Bevel.RejectsBoundaryEdgeAsSelectedInput
+[ PASS ] Poke.CubeAllFacesWithOffsetPreservesManifoldAndUV
+[ PASS ] Poke.PentagonNgonProducesFiveTriangles
+[ PASS ] Poke.RelativeOffsetBoundsCenterAndStaleRejection
+[ PASS ] Poke.ZeroAreaFaceRollsBackWholeBatch
+[ PASS ] TrisToQuads.RestoresTriangulatedCubeToSixQuads
+[ PASS ] TrisToQuads.RespectsSeamAndAngleThresholds
+[ PASS ] TrisToQuads.RejectsConcaveDartPair
+[ PASS ] TrisToQuads.UvSeamBlocksJoinAndTinyMeshStillJoins
+[ PASS ] MergeByDistance.WeldsSplitOpenQuadsIntoManifoldSheet
+[ PASS ] MergeByDistance.CollapsesTinySliverFaceAndCleansDegenerate
+[ PASS ] MergeByDistance.PreservesUnselectedAndNoOpOnZeroMatches
+[ PASS ] MergeByDistance.UnselectedTargetsKeepPositionAndStaySeparate
+[ PASS ] MergeByDistance.DuplicatePinchedAndWireGeometry
+[ PASS ] Extrude.RegionSingleFaceOnCube
+[ PASS ] Extrude.RegionMultiFaceAdjacentIsland
+[ PASS ] Extrude.IndividualAdjacentFacesCreatesSplitWalls
+[ PASS ] Extrude.OpenQuadSheetClosesIntoWatertightPrism
+[ PASS ] Extrude.ClosedShellAndOpenWithoutClosing
+[ PASS ] Extrude.InvalidInputRollsBack
+[ PASS ] Inset.IndividualCubeAllFacesWithDepth
+[ PASS ] Inset.RegionAdjacentFacesSharesInteriorEdge
+[ PASS ] Inset.OpenMeshUseBoundaryTrueVsFalse
+[ PASS ] Inset.ClampPreventsInversionOnExtremeThickness
+[ PASS ] Inset.OutsetCenterFaceOnGridAndCubeFace
+[ PASS ] Inset.OutsetOnOpenBoundaryRejectsAndRollsBackCleanly
+[ PASS ] Inset.ZeroNoopDepthOnlyAndSeamCarried
+[ PASS ] Inset.OutsetAcrossCubeEdgeStaysOnNeighbourFaces
+[ PASS ] Inset.ConcaveFaceClampStaysSimple
+[ PASS ] LoopCut.ClosedRingOnCubeSingleAndMultiCut
+[ PASS ] LoopCut.OpenRingOnSheetPreservesBoundaries
+[ PASS ] LoopCut.OpenRingSplicesAdjacentNonQuadEndCapNoTJunction
+[ PASS ] LoopCut.PreservesSeamAndCreaseAndRejectsTriangleOnlySeed
+[ PASS ] Bridge.TwoOpenCubeShellsClosedLoopWithSegmentsAndTwist
+[ PASS ] Bridge.TwoOpenEdgePathsIntoManifoldRibbon
+[ PASS ] Bridge.UnequalVertexCountClosedLoopsRemainsWatertight
+[ PASS ] Bridge.RejectsMismatchedOpenClosedOrNonBoundaryWithRollback
+[ PASS ] Spin.ProfileLatheWithPolesFormsClosedUVSphere
+[ PASS ] Spin.FaceProfileFull360FormsWatertightTorus
+[ PASS ] Spin.FaceRegionPartial90DegElbowOnCubeAndSheet
+[ PASS ] Stress.SeededRandomizedLoopCutBridgeAndSpinMaintainInvariants
+[ PASS ] Spin.RejectsInvalidAxisOrFull360WithLessThanThreeSteps
+[ PASS ] Knife.SplitSingleQuadVertToVertDiagonal
+[ PASS ] Knife.SplitSingleQuadEdgeToEdgeWithInteriorBend
+[ PASS ] Knife.MultiFaceCutAcrossCubeFacesNoTJunction
+[ PASS ] Knife.ClosedPolylineAcrossCubeMiddleRing
+[ PASS ] Knife.SnapsNearVertexAndEdgeWithoutSlivers
+[ PASS ] Knife.PartialSelectionSplicesUncutNeighborNoTJunction
+[ PASS ] Bisect.CubeMidplaneKeepBoth
+[ PASS ] Bisect.CubeDiagonalThroughExistingVertices
+[ PASS ] Bisect.CubeClearOuterWithFillCutProducesHalfCube
+[ PASS ] Bisect.ConcaveUShapeFaceSplitsAcrossBothLegs
+[ PASS ] Bisect.TorusTwoDisjointCapLoopsWithFillCut
+[ PASS ] Knife.RejectsInvalidInputsAndRollsBackCleanly
+[ PASS ] Knife.RandomizedFastInvariantStress
+[ PASS ] Bisect.RandomizedFastInvariantStress
+[ PASS ] GpuMeshCache.FullSyncMatchesBMeshIndexedOutputOnCubeAndNgon
+[ PASS ] GpuMeshCache.SingleVertexEditRetriangulatesOnlyAdjacentFaces
+[ PASS ] GpuMeshCache.SyncMarkedDirtyFastPathMatchesFullSync
+[ PASS ] GpuMeshCache.HandlesTopologyEditsHandleReuseAndTransactionRollback
+[ PASS ] GpuMeshCache.EmptyMeshAndInvalidateResetCleanly
+[ PASS ] ExactPredicates.Orient2dNearCollinearAndDegenerateStress
+[ PASS ] ExactPredicates.Orient3dNearCoplanarAndTetrahedronSymmetry
+[ PASS ] ExactPredicates.PointInTriangle2dInteriorEdgeVertexOutside
+[ PASS ] ExactPredicates.SegmentsIntersect2dProperTouchCollinearDisjoint
+[ PASS ] ExactPredicates.TriTriDisjointAndTransversalSegment
+[ PASS ] ExactPredicates.TriTriVertexOnPlaneAndEdgeTouching
+[ PASS ] ExactPredicates.TriTriCoplanarOverlapTouchAndDisjoint
+[ PASS ] ExactPredicates.TriTriNearCoplanarThinWedgeRobustness
+[ PASS ] ExactPredicates.RandomizedSymmetryAndConsistencyStress
+112 tests, 0 failures
+
+Full native test output (Debug + ASan/UBSan)
+[ PASS ] Raycaster.HitsFrontFaceOfAabb
+[ PASS ] Raycaster.RejectsParallelRayOutsideSlab
+[ PASS ] UI.PlacesRightHandedMenuInsideSafeArea
+[ PASS ] TouchInput.FirstSinglePointerIsSelect
+[ PASS ] TouchInput.TwoPointersProducePinchScale
+[ PASS ] BMesh.BuildsRadialCyclesForQuad
+[ PASS ] BMesh.ExtrudeFaceCreatesClosedPrism
+[ PASS ] Triangulation.EarClipsPentagon
+[ PASS ] DirtyCache.RebuildsAfterVertexEdit
+[ PASS ] BevelOptions.RejectsInvalidSegments
+[ PASS ] BVH.RayHitsTriangle
+[ PASS ] PoolAllocator.RecyclesSlotsWithoutGrowthAndRejectsStaleHandles
+[ PASS ] EulerOps.SplitEdgePreservesManifoldAndInterpolatesUV
+[ PASS ] TopologyV2.DetectsWindingConflictAndFixesWithRecalcNormals
+[ PASS ] TopologyV2.ClassifiesBoundaryManifoldAndNonManifoldEdges
+[ PASS ] Transaction.RollbackRestoresStateAndRevision
+[ PASS ] Transaction.RollbackPreservesExactHandlesGenerationsAndFreeList
+[ PASS ] Winding.FlipInPlacePreservesFaceLoopHandlesAndUVs
+[ PASS ] EulerOps.JoinEdgeKillVertOnManifoldFacesRestoresQuad
+[ PASS ] EulerOps.JoinEdgeKillVertRejectsDegenerateTriangleSafely
+[ PASS ] BevelProfile.SuperellipseEndpointsAndProfileVariation
+[ PASS ] BevelStage02A2a1.EmptySelectionIsRejected
+[ PASS ] BevelStage02A2a1.StaleHandleIsRejectedWithoutMutation
+[ PASS ] BevelStage02A2a1.ClosedManifoldSingleEdgeBuildsValence3Bevel
+[ PASS ] BevelStage02A2a1.BoundaryEdgeIsRejectedAndRollsBack
+[ PASS ] Bevel.SingleEdgeCubeGeometryAndEuler
+[ PASS ] Bevel.PreservesUVWeightsAndRebuildsGpuMesh
+[ PASS ] Bevel.GeometricProfileCurveVariation
+[ PASS ] Bevel.OneWayValenceFourTerminalCap
+[ PASS ] Bevel.CoplanarValenceFourRejectsCleanly
+[ PASS ] Bevel.BatchDisjointEdgesSharingFace
+[ PASS ] Bevel.TwoWayMiterAdjacentCubeEdges
+[ PASS ] Bevel.TwoWayStraightChainAcrossValenceFour
+[ PASS ] Bevel.TwoWayClosedTopRingCube
+[ PASS ] Bevel.SelfIntersectionGuardRejectsExtremeConcaveOverlap
+[ PASS ] Bevel.FullCubeAllEdges
+[ PASS ] Bevel.PentagonalPrismAllEdges
+[ PASS ] Bevel.FourWayCornerOctahedron
+[ PASS ] Bevel.MixedThreeWayCornerAndOneWayTerminals
+[ PASS ] Bevel.ClampOverlapPreventsInversionOnCubeAllEdges
+[ PASS ] Bevel.ClampOverlapFixesExtremeConcaveMultiEdge
+[ PASS ] Bevel.OpenBoundaryFlatAndFoldedSheet
+[ PASS ] Bevel.RejectsBoundaryEdgeAsSelectedInput
+[ PASS ] Poke.CubeAllFacesWithOffsetPreservesManifoldAndUV
+[ PASS ] Poke.PentagonNgonProducesFiveTriangles
+[ PASS ] Poke.RelativeOffsetBoundsCenterAndStaleRejection
+[ PASS ] Poke.ZeroAreaFaceRollsBackWholeBatch
+[ PASS ] TrisToQuads.RestoresTriangulatedCubeToSixQuads
+[ PASS ] TrisToQuads.RespectsSeamAndAngleThresholds
+[ PASS ] TrisToQuads.RejectsConcaveDartPair
+[ PASS ] TrisToQuads.UvSeamBlocksJoinAndTinyMeshStillJoins
+[ PASS ] MergeByDistance.WeldsSplitOpenQuadsIntoManifoldSheet
+[ PASS ] MergeByDistance.CollapsesTinySliverFaceAndCleansDegenerate
+[ PASS ] MergeByDistance.PreservesUnselectedAndNoOpOnZeroMatches
+[ PASS ] MergeByDistance.UnselectedTargetsKeepPositionAndStaySeparate
+[ PASS ] MergeByDistance.DuplicatePinchedAndWireGeometry
+[ PASS ] Extrude.RegionSingleFaceOnCube
+[ PASS ] Extrude.RegionMultiFaceAdjacentIsland
+[ PASS ] Extrude.IndividualAdjacentFacesCreatesSplitWalls
+[ PASS ] Extrude.OpenQuadSheetClosesIntoWatertightPrism
+[ PASS ] Extrude.ClosedShellAndOpenWithoutClosing
+[ PASS ] Extrude.InvalidInputRollsBack
+[ PASS ] Inset.IndividualCubeAllFacesWithDepth
+[ PASS ] Inset.RegionAdjacentFacesSharesInteriorEdge
+[ PASS ] Inset.OpenMeshUseBoundaryTrueVsFalse
+[ PASS ] Inset.ClampPreventsInversionOnExtremeThickness
+[ PASS ] Inset.OutsetCenterFaceOnGridAndCubeFace
+[ PASS ] Inset.OutsetOnOpenBoundaryRejectsAndRollsBackCleanly
+[ PASS ] Inset.ZeroNoopDepthOnlyAndSeamCarried
+[ PASS ] Inset.OutsetAcrossCubeEdgeStaysOnNeighbourFaces
+[ PASS ] Inset.ConcaveFaceClampStaysSimple
+[ PASS ] LoopCut.ClosedRingOnCubeSingleAndMultiCut
+[ PASS ] LoopCut.OpenRingOnSheetPreservesBoundaries
+[ PASS ] LoopCut.OpenRingSplicesAdjacentNonQuadEndCapNoTJunction
+[ PASS ] LoopCut.PreservesSeamAndCreaseAndRejectsTriangleOnlySeed
+[ PASS ] Bridge.TwoOpenCubeShellsClosedLoopWithSegmentsAndTwist
+[ PASS ] Bridge.TwoOpenEdgePathsIntoManifoldRibbon
+[ PASS ] Bridge.UnequalVertexCountClosedLoopsRemainsWatertight
+[ PASS ] Bridge.RejectsMismatchedOpenClosedOrNonBoundaryWithRollback
+[ PASS ] Spin.ProfileLatheWithPolesFormsClosedUVSphere
+[ PASS ] Spin.FaceProfileFull360FormsWatertightTorus
+[ PASS ] Spin.FaceRegionPartial90DegElbowOnCubeAndSheet
+[ PASS ] Stress.SeededRandomizedLoopCutBridgeAndSpinMaintainInvariants
+[ PASS ] Spin.RejectsInvalidAxisOrFull360WithLessThanThreeSteps
+[ PASS ] Knife.SplitSingleQuadVertToVertDiagonal
+[ PASS ] Knife.SplitSingleQuadEdgeToEdgeWithInteriorBend
+[ PASS ] Knife.MultiFaceCutAcrossCubeFacesNoTJunction
+[ PASS ] Knife.ClosedPolylineAcrossCubeMiddleRing
+[ PASS ] Knife.SnapsNearVertexAndEdgeWithoutSlivers
+[ PASS ] Knife.PartialSelectionSplicesUncutNeighborNoTJunction
+[ PASS ] Bisect.CubeMidplaneKeepBoth
+[ PASS ] Bisect.CubeDiagonalThroughExistingVertices
+[ PASS ] Bisect.CubeClearOuterWithFillCutProducesHalfCube
+[ PASS ] Bisect.ConcaveUShapeFaceSplitsAcrossBothLegs
+[ PASS ] Bisect.TorusTwoDisjointCapLoopsWithFillCut
+[ PASS ] Knife.RejectsInvalidInputsAndRollsBackCleanly
+[ PASS ] Knife.RandomizedFastInvariantStress
+[ PASS ] Bisect.RandomizedFastInvariantStress
+[ PASS ] GpuMeshCache.FullSyncMatchesBMeshIndexedOutputOnCubeAndNgon
+[ PASS ] GpuMeshCache.SingleVertexEditRetriangulatesOnlyAdjacentFaces
+[ PASS ] GpuMeshCache.SyncMarkedDirtyFastPathMatchesFullSync
+[ PASS ] GpuMeshCache.HandlesTopologyEditsHandleReuseAndTransactionRollback
+[ PASS ] GpuMeshCache.EmptyMeshAndInvalidateResetCleanly
+[ PASS ] ExactPredicates.Orient2dNearCollinearAndDegenerateStress
+[ PASS ] ExactPredicates.Orient3dNearCoplanarAndTetrahedronSymmetry
+[ PASS ] ExactPredicates.PointInTriangle2dInteriorEdgeVertexOutside
+[ PASS ] ExactPredicates.SegmentsIntersect2dProperTouchCollinearDisjoint
+[ PASS ] ExactPredicates.TriTriDisjointAndTransversalSegment
+[ PASS ] ExactPredicates.TriTriVertexOnPlaneAndEdgeTouching
+[ PASS ] ExactPredicates.TriTriCoplanarOverlapTouchAndDisjoint
+[ PASS ] ExactPredicates.TriTriNearCoplanarThinWedgeRobustness
+[ PASS ] ExactPredicates.RandomizedSymmetryAndConsistencyStress
+112 tests, 0 failures

@@ -1,0 +1,57 @@
+Aether3D — Stage 02B-3 Build Verification
+Date: 2026-12-28
+Source: Aether3D-Stage02B2-source.zip
+
+Execution policy
+- The Stage 02B-2 baseline build was intentionally skipped, as requested.
+- New implementation, test source and CMake registration were applied before any Stage 02B-3 build.
+- Protected legacy source files were verified byte-for-byte unchanged against the uploaded Stage 02B-2 ZIP.
+
+Environment
+- CMake 3.31.6
+- GNU C++ 14.2.0
+- Generator: Unix Makefiles
+
+1) Fallback strict-warning build (no sanitizers)
+Configuration:
+  -DAETHER_BUILD_TESTS=ON
+  -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+  -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror'
+Build:
+  cmake --build build-stage02b3-debug --parallel 2
+Result: PASS; all targets built; BUILD_EXIT_CODE: 0.
+Tests:
+  build-stage02b3-debug/tests/native/aether_native_tests
+Result: 84 tests, 0 failures; EXIT_CODE: 0.
+
+2) Fallback strict-warning + ASan/UBSan build
+Configuration:
+  -DAETHER_BUILD_TESTS=ON
+  -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+  -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer'
+  -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined'
+Build:
+  cmake --build build-stage02b3-fallback --parallel 2
+Result: PASS; all targets built; BUILD_EXIT_CODE: 0.
+Tests:
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+  build-stage02b3-fallback/tests/native/aether_native_tests
+Result: 84 tests, 0 failures; EXIT_CODE: 0. No ASan/UBSan diagnostic was emitted.
+
+3) Upstream dependencies (not verified)
+Configuration attempted:
+  cmake -S . -B build-stage02b3-upstream \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=OFF \
+    -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror'
+Result: CONFIGURE_EXIT_CODE: 1 before project compilation. FetchContent attempted to clone GLM tag 1.0.1 and Git failed with:
+  fatal: unable to access 'https://github.com/g-truc/glm.git/': Could not resolve host: github.com
+  Failed to clone repository: 'https://github.com/g-truc/glm.git'
+Therefore the requested upstream GLM 1.0.1 + GoogleTest 1.15.2 build/test run is not verified. No claim of upstream-mode success is made.
+
+Summary
+- Fallback ON + strict warnings: PASS.
+- Fallback ON + ASan/UBSan + strict warnings: PASS.
+- Upstream OFF + -Werror: BLOCKED at FetchContent dependency download by unavailable GitHub DNS; not compiled or tested.
+- Both fallback test invocations: 84/84 PASS, EXIT_CODE: 0.

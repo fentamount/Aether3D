@@ -1,0 +1,17 @@
+Stage 02C-2B build verification (2026-12-29)
+g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+cmake version 3.28.3
+ninja 1.11.1
+Flags: -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON; -Wall -Wextra -Werror
+Release: -O2 -DNDEBUG | build OK, warnings: 0 | 127/127, EXIT_CODE 0
+Debug: -fsanitize=address,undefined -fno-sanitize-recover=all, detect_leaks=1, full suite | build OK, warnings: 0 | 127/127, EXIT_CODE 0, no sanitizer diagnostics
+Count: 112 pre-existing + 6 ExactPoint + 9 BooleanArrangement = 127
+One-off fuzz (not in suite, Release): 1600 grid-aligned degenerate solid pairs and 120 near-coplanar cube pairs, all passed.
+
+Files differing from Aether3D-Stage02C2-source.zip:
+  Files /home/claude/orig/ARCHITECTURE_STATE.md and ./ARCHITECTURE_STATE.md differ
+  Only in .: BUILD_VERIFICATION_Stage02C2B.txt
+  Only in .: TEST_RESULTS_Stage02C2B.txt
+  Files /home/claude/orig/engine/engine_geometry/src/ops/BooleanArrangement.cpp and ./engine/engine_geometry/src/ops/BooleanArrangement.cpp differ
+  Files /home/claude/orig/tests/native/BooleanArrangementTests.cpp and ./tests/native/BooleanArrangementTests.cpp differ
+  (this file)

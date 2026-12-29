@@ -1,0 +1,85 @@
+AETHER3D STAGE 04A — BUILD VERIFICATION
+=======================================
+Date: 2026-12-29
+Host: Linux x86_64, offline bundled fallback dependencies
+Toolchain:
+  GCC: g++ (Debian 14.2.0-19) 14.2.0
+  CMake: 3.31.6
+  Ninja: 1.12.1
+  C++ standard: C++20
+  Warnings: -Wall -Wextra -Werror
+
+SOURCE / CHANGE SCOPE
+---------------------
+Input archive: Aether3D-Stage03C-source.zip
+Original regular files inspected: 138
+Byte-for-byte identical original files: 135
+Permitted existing files changed: 3
+  - engine/CMakeLists.txt
+  - tests/native/CMakeLists.txt
+  - ARCHITECTURE_STATE.md
+Missing original files: 0
+Unexpected original-file changes: 0
+New Stage 04A source/test files: 10
+The original engine C++/headers, 13 existing native test files, app sources/assets,
+shaders and third_party/offline_shims were not modified.
+
+RELEASE CONFIGURATION
+---------------------
+Configure:
+  cmake -S . -B build-release -G Ninja \
+    -DAETHER_BUILD_TESTS=ON -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_FLAGS_RELEASE='-O2 -DNDEBUG -Wall -Wextra -Werror'
+Build:
+  cmake --build build-release -j4
+Test:
+  ./build-release/tests/native/aether_native_tests
+Result:
+  BUILD: PASS
+  TESTS: 198 tests, 0 failures
+  EXIT_CODE: 0
+
+DEBUG + ASAN/UBSAN/LSAN CONFIGURATION
+------------------------------------
+Configure:
+  cmake -S . -B build-debug-sanitize -G Ninja \
+    -DAETHER_BUILD_TESTS=ON -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_CXX_FLAGS_DEBUG='-O0 -g0 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer' \
+    -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined' \
+    -DCMAKE_SHARED_LINKER_FLAGS='-fsanitize=address,undefined'
+Build:
+  cmake --build build-debug-sanitize -j4
+Test:
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:strict_string_checks=1 \
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+    ./build-debug-sanitize/tests/native/aether_native_tests
+Result:
+  BUILD: PASS
+  TESTS: 198 tests, 0 failures
+  EXIT_CODE: 0
+  ASan diagnostics: none
+  UBSan diagnostics: none
+  LSan diagnostics (detect_leaks=1): none
+
+MODULE / RENDERER BOUNDARY
+--------------------------
+The new `aether_editor` target links `engine_core`, `engine_ui`,
+`engine_geometry` and `aether_scene`. The editor module does not include
+<vulkan/vulkan.h> and does not link the Vulkan backend. `ViewportRenderPacket`
+provides renderer-neutral scene, overlay, grid and HUD data for Stage 04B.
+
+VALIDATION LIMITATIONS
+----------------------
+This verification covers the host-native build using the bundled offline
+fallback dependencies. It does not claim Android NDK/Gradle/device validation,
+upstream dependency mode (`AETHER_USE_BUNDLED_FALLBACK_DEPS=OFF`), actual Vulkan
+rendering, GPU upload/synchronization, or Stage 04B integration.
+
+ARCHIVE INTEGRITY
+-----------------
+Final archive: `Aether3D-Stage04A-source.zip`
+Packaged regular files: 150
+Build directories included: none (`build-release` and `build-debug-sanitize` excluded)
+`unzip -t` result: PASS — no errors detected in compressed data.

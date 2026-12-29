@@ -1,0 +1,9 @@
+
+Build flags: -Wall -Wextra -Werror
+Compiler: g++ (Debian 14.2.0-19) 14.2.0
+CMake: cmake version 3.31.6
+Ninja: 1.12.1
+Command: cmake -S . -B build-warn -G Ninja -DAETHER_BUILD_TESTS=ON -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON -DCMAKE_CXX_FLAGS="-Wall -Wextra -Werror"
+Command: cmake --build build-warn -j2
+Command: ./build-warn/tests/native/aether_native_tests
+Build completed with -Wall -Wextra -Werror; test result: 16 tests, 0 failures.

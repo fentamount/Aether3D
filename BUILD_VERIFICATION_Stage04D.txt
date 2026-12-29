@@ -1,0 +1,101 @@
+Aether3D — Stage 04D Android NDK / Vulkan / SPIR-V / GitHub Actions Verification
+Date: 2026-12-29
+Source baseline: Aether3D-Stage04C-source.zip
+Output package: Aether3D-Stage04D-AndroidCI-source.zip
+
+OVERALL RESULT
+- Static Android/Vulkan/Gradle/JNI/CI integration audit: COMPLETED.
+- Protected Stage 01–04C files: 107/107 SHA-256 IDENTICAL to the Stage 04C input archive.
+- GitHub Actions workflow, shader script, manifest and JNI contract static checks: PASS.
+- Stage 04D full host Release + Debug sanitizer gates: NOT COMPLETED in this sandbox.
+- Android NDK cross-compile, SPIR-V compiler run, Gradle APK build, APK install, and physical-device Vulkan: NOT RUN.
+- Therefore this package is prepared for cloud verification; it is NOT a verified APK release and does NOT claim Vulkan runtime success.
+
+1. INPUT ARCHIVE AND SOURCE SCOPE
+- Input archive: Aether3D-Stage04C-source.zip
+- Initial `unzip -t` integrity check: PASS.
+- 17 existing files were modified; every modified existing path is in the user-authorized edit list.
+- No existing file outside that allowlist was modified.
+- 107 protected files were compared by SHA-256 and all 107 match Stage04C byte-for-byte.
+- The protected set includes engine_core, engine_ui, engine_geometry, engine_scene, engine_editor, engine_io, portable aether_render_core headers/sources, all 16 tests/native .cpp files, and third_party/offline_shims.
+
+2. ENVIRONMENT DETECTION (THIS SANDBOX)
+Available:
+- Linux x86_64
+- GCC/G++ 14.2.0
+- CMake 3.31.6
+- Ninja 1.12.1
+- OpenJDK / javac 21.0.12.1
+Unavailable:
+- ANDROID_NDK_HOME: unset
+- ANDROID_SDK_ROOT: unset
+- glslc: not found
+- glslangValidator: not found
+- Gradle: not found
+- adb: not found
+Network:
+- DNS lookup for github.com failed (getent exit 2).
+- DNS lookup for dl.google.com failed (getent exit 2).
+- Consequently NDK/Gradle dependencies and upstream source fetches cannot be provisioned from this sandbox.
+
+3. AUDIT FINDINGS AND REPAIRS
+- Android Vulkan shader loading previously relied on filesystem paths. The Android path now reads `assets/shaders/*.spv` through `AAssetManager`, checks for missing/empty/misaligned data, reads the full payload, verifies SPIR-V magic 0x07230203, and returns VK_NULL_HANDLE with a diagnostic string on failure. JNI retains a global reference to the Java AssetManager for the native lifetime and obtains its AAssetManager with AAssetManager_fromJava.
+- `MainActivity.kt` now passes Android AssetManager to `nativeSurfaceCreated`; AndroidEntry.cpp has the matching JNI parameter and releases the retained global reference when the surface is destroyed. All nine Kotlin external functions match nine JNI exports. Kotlin System.loadLibrary("aether3d") matches CMake target `aether3d`.
+- The six GLSL 450 shader interfaces were checked statically: workbench, grid, and overlay vertex outputs match corresponding fragment inputs by location, name and type. Workbench vertex attributes are location 0 position vec3, location 1 normal vec3, location 2 UV vec2; the C++ VkVertexInputAttributeDescription entries and protected GPUVertex offsetof assertions match. Overlay uses location 0 position vec3 and location 1 color vec4; matching C++ attributes/offsets were confirmed.
+- Descriptor binding 0 is the Frame UBO (vertex + fragment visibility); binding 1 is the dynamic Draw UBO (vertex visibility). Shader block fields match the protected C++ layout assertions. FrameUniformData and MeshDrawUniforms are each 160 bytes. Grid push constants are 16 bytes; Overlay push constants are 80 bytes. The Vulkan pipeline push-constant range is 80 bytes, under Vulkan's 128-byte minimum guarantee.
+- The offline fallback path created only an empty VMA interface target, while Android Vulkan code includes `vk_mem_alloc.h`. Android fallback configuration now fetches Vulkan Memory Allocator 3.1.0; host offline fallback remains unchanged.
+- Vulkan platform macro VK_USE_PLATFORM_ANDROID_KHR is defined before Vulkan headers for Android compilation. Relevant Vulkan create-info structures now use zero initialization and explicit `sType` assignments.
+- Swapchain synchronization was corrected: the in-flight fence remains signaled while image acquisition/command recording begins, is reset only after command recording ends and immediately before queue submission, and command-buffer reset failures are checked. A failed queue submission recreates a signaled fence and binary semaphores to avoid carrying an unsignaled fence or still-signaled acquire semaphore into another frame.
+- Gradle plugin versions were aligned to AGP 8.5.2 + Kotlin 1.9.24 for Gradle 8.7/JDK 17. Android compile/target SDK 34, min SDK 26, arm64-v8a ABI, NDK 27.2.12479018 and CMake 3.28.3 are configured. AndroidX dependencies were removed; the Activity uses platform framework widgets.
+- The Gradle `preBuild` dependency invokes `scripts/compile_shaders.sh`, which locates glslc on PATH or under `$ANDROID_NDK_HOME/shader-tools`, compiles all six shaders using `--target-env=vulkan1.1`, and checks non-empty SPIR-V size/alignment/magic before packaging.
+- Root CMake adds engine and Android native targets only for Android, with `AETHER_BUILD_TESTS` default OFF. The Android shared target links the portable renderer, Vulkan backend, engine modules, and NDK `android`, `log`, `vulkan` libraries.
+- AndroidManifest.xml declares Vulkan 1.1, `android:exported="true"`, and the requested configChanges values.
+
+4. STATIC VALIDATION RESULTS
+- Workflow YAML: PASS using PyYAML BaseLoader; `push`, `pull_request`, `workflow_dispatch`, `host-upstream-verification` and `android-ndk-vulkan-apk` are present.
+- Shader script syntax: PASS (`bash -n scripts/compile_shaders.sh`).
+- AndroidManifest.xml syntax: PASS (Python ElementTree parse); launcher Activity exported=true.
+- JNI pairing: PASS (9 Kotlin external declarations / 9 matching native exports).
+- Shared library name: PASS (`System.loadLibrary("aether3d")` == `add_library(aether3d SHARED ...)`).
+- Shader interface mapping: PASS (workbench, grid, overlay vertex/fragment pairs).
+- Vertex descriptor offsets, UBO bindings, and push-constant bounds: PASS by static source/layout-assert audit.
+- Android ABI / test-off configuration: PASS by Gradle/CMake source inspection.
+- Protected-source SHA-256: PASS (107/107 files identical).
+- Existing-file allowlist: PASS (17 modified, 0 outside allowed paths).
+
+5. HOST BUILD ATTEMPT (STAGE 04D)
+Release configure command used:
+  cmake -S . -B build-stage04d-release -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_CXX_FLAGS="-Wall -Wextra -Werror" \
+    -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG"
+
+- CMake configuration/generation: PASS.
+- `cmake --build build-stage04d-release --target aether_native_tests --parallel 2`: attempted and resumed incrementally, but the command was terminated by the execution time limit before the complete executable linked. The last attempt ended during 11/85 remaining Ninja actions. No compiler error was captured in the partial output; this is an INCOMPLETE build, not a PASS.
+- CTest/test executable: NOT RUN; no completed Stage04D test binary was produced.
+- Stage04D Debug ASan/UBSan + `detect_leaks=1` configuration/build/test: NOT RUN.
+- Stage04C source archive contains prior verification records of 228/228 Release and 228/228 Debug ASan/UBSan+LSan tests passing. Those are historical Stage04C results and are not represented as a fresh Stage04D rerun.
+
+6. ANDROID / SHADER BUILD STATUS
+- `scripts/compile_shaders.sh`: syntax checked only; actual glslc invocation NOT RUN because glslc and Android NDK are absent.
+- Android arm64-v8a CMake configure/cross-compile: NOT RUN (NDK absent).
+- Gradle `:app:assembleDebug`: NOT RUN (Gradle and Android SDK absent).
+- `app-debug.apk`: NOT PRODUCED.
+- APK installation, startup, and Vulkan rendering on a physical device: NOT RUN.
+
+7. CLOUD BUILD WORKFLOW
+Created `.github/workflows/android-ndk-verify.yml` with:
+- push, pull_request and workflow_dispatch triggers;
+- independent host upstream-dependency + CTest job (`AETHER_USE_BUNDLED_FALLBACK_DEPS=OFF`);
+- Android job provisioning JDK 17, Gradle 8.7, SDK 34, NDK 27.2.12479018 and CMake 3.28.3;
+- six Vulkan 1.1 SPIR-V shader builds, separate arm64-v8a CMake native cross-compile and Gradle `:app:assembleDebug`;
+- `aether3d-debug-apk` upload on successful Android job and always-on diagnostic artifacts.
+The workflow has not yet been run by GitHub Actions. Its build outcome remains PENDING until the repository owner pushes the package and starts/observes the workflow.
+
+8. FINAL PACKAGE
+- Required phone upload guide and Stage04D reports are included.
+- Hidden `.github/workflows/android-ndk-verify.yml` is included in the ZIP.
+- Build output directories and a prebuilt APK/SPIR-V artifacts are excluded.
+- Final ZIP integrity is independently checked with `unzip -t`.

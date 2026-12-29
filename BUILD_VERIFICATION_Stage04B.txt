@@ -1,0 +1,102 @@
+Aether3D — Stage 04B Build Verification
+Date: 2026-12-29
+Input baseline: Aether3D-Stage04A-source.zip
+
+1. Host environment
+-------------------
+Compiler: GCC/G++ 14.2.0 (Debian 14.2.0-19)
+CMake: 3.31.6
+Ninja: 1.12.1
+Dependency mode: -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+C++ standard: C++20
+Warnings policy: -Wall -Wextra -Werror
+
+2. Release build and tests
+--------------------------
+CMake configuration:
+  cmake -S . -B build_stage04b_release -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DCMAKE_CXX_FLAGS_RELEASE='-O2 -DNDEBUG -Wall -Wextra -Werror' \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+
+Build: PASS (Ninja; exit code 0).
+Final test executable: build_stage04b_release/tests/native/aether_native_tests
+Suite result: 212/212 passed, 0 failed.
+Test process exit code: 0.
+The Release suite contains the 198 inherited tests and 14 Stage 04B tests.
+
+3. Debug sanitizer build and tests
+----------------------------------
+CMake configuration:
+  cmake -S . -B build_stage04b_debug -G Ninja \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_CXX_FLAGS_DEBUG='-O1 -g0 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer' \
+    -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined' \
+    -DCMAKE_SHARED_LINKER_FLAGS='-fsanitize=address,undefined' \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+
+Build: PASS (54/54 Ninja steps; exit code 0).
+Note: CMAKE_BUILD_TYPE is Debug; explicit -O1 is used with sanitizer instrumentation.
+Runtime environment:
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:strict_string_checks=1
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+Suite result: 212/212 passed, 0 failed.
+Test process exit code: 0.
+Sanitizer diagnostics: no AddressSanitizer, UndefinedBehaviorSanitizer or LeakSanitizer diagnostic was present in the completed test log. Leak detection was enabled through detect_leaks=1.
+
+4. Shader, Vulkan SDK and Android availability
+-----------------------------------------------
+glslc: NOT FOUND; GLSL-to-SPIR-V compilation was not run.
+glslangValidator: NOT FOUND; alternate GLSL validation was not run.
+Vulkan SDK development files: NOT FOUND (CMake cache reports Vulkan_INCLUDE_DIR-NOTFOUND and Vulkan_LIBRARY-NOTFOUND).
+Consequently aether_render_core was built and tested on host; aether_vulkan is conditional and was not compiled in this environment. Concrete Vulkan device execution, validation-layer output, shader/SPIR-V interface validation and Adreno/Mali rendering are NOT verified.
+
+adb: NOT FOUND.
+gradle executable: NOT FOUND.
+ANDROID_HOME: unset.
+ANDROID_SDK_ROOT: unset.
+ANDROID_NDK_HOME: unset.
+Consequently Android NDK/Gradle compilation, JNI link verification, APK packaging and physical-device lifecycle/touch/render verification are NOT verified.
+
+5. SHA-256 source-protection audit
+----------------------------------
+Compared extracted Stage 04B source tree with all regular files in Aether3D-Stage04A-source.zip:
+- Original files: 150.
+- Missing original files: 0.
+- Modified original files: 15; every modified file is within the explicit Stage 04B allowlist.
+- Protected original files checked: 85.
+- Protected files changed: 0.
+- New source files: 13, matching the Stage 04B new-file list.
+- New reports: BUILD_VERIFICATION_Stage04B.txt and TEST_RESULTS_Stage04B.txt.
+- Unexpected new files: 0.
+
+The protected set includes engine_core, engine_ui, engine_geometry, engine_scene, engine_editor, all 14 pre-existing tests/native C++ test source files and third_party/offline_shims/*.
+
+Modified original paths (all permitted):
+  ARCHITECTURE_STATE.md
+  app/src/main/cpp/AndroidEntry.cpp
+  app/src/main/cpp/CMakeLists.txt
+  app/src/main/java/com/aether3d/MainActivity.kt
+  engine/CMakeLists.txt
+  engine/engine_vulkan/CMakeLists.txt
+  engine/engine_vulkan/include/aether/vulkan/VulkanContext.hpp
+  engine/engine_vulkan/include/aether/vulkan/VulkanSwapchain.hpp
+  engine/engine_vulkan/shaders/grid.frag
+  engine/engine_vulkan/shaders/grid.vert
+  engine/engine_vulkan/shaders/workbench.frag
+  engine/engine_vulkan/shaders/workbench.vert
+  engine/engine_vulkan/src/VulkanContext.cpp
+  engine/engine_vulkan/src/VulkanSwapchain.cpp
+  tests/native/CMakeLists.txt
+
+6. Final packaging
+------------------
+The Stage 04B source archive is packaged without either host build directory. `unzip -t Aether3D-Stage04B-source.zip` completed with “No errors detected in compressed data.” The packaged archive contains 165 regular files and zero build-directory entries.
+
+Status interpretation:
+Host-native portable renderer/controller and recording backend: VERIFIED by Release and Debug sanitizer suites.
+Concrete Vulkan backend, shader compilation/SPIR-V, Android NDK/Gradle and physical device: SOURCE PRESENT, NOT VERIFIED in this host environment.

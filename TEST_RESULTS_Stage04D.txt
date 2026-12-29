@@ -1,0 +1,71 @@
+Aether3D — Stage 04D Test and Static Audit Results
+Date: 2026-12-29
+Baseline archive: Aether3D-Stage04C-source.zip
+
+RESULT SUMMARY
+- Static integration checks: PASS.
+- Protected file integrity: PASS (107/107 SHA-256 matches).
+- Stage04D full native tests: NOT COMPLETED.
+- Android shader/NDK/Gradle build: NOT RUN.
+- APK: NOT GENERATED.
+
+A. ENVIRONMENT
+| Check | Observed result |
+|---|---|
+| GCC / G++ | 14.2.0 available |
+| CMake | 3.31.6 available |
+| Ninja | 1.12.1 available |
+| Java / javac | 21.0.12.1 available (not the requested JDK 17) |
+| ANDROID_NDK_HOME | unset |
+| ANDROID_SDK_ROOT | unset |
+| glslc | unavailable |
+| glslangValidator | unavailable |
+| Gradle | unavailable |
+| adb | unavailable |
+| DNS github.com | failed (getent exit 2) |
+| DNS dl.google.com | failed (getent exit 2) |
+
+B. STATIC CHECKS
+[ PASS ] Stage04C input archive passes `unzip -t`.
+[ PASS ] `.github/workflows/android-ndk-verify.yml` parses with PyYAML BaseLoader.
+[ PASS ] Workflow defines push, pull_request, workflow_dispatch and both required jobs.
+[ PASS ] `bash -n scripts/compile_shaders.sh`.
+[ PASS ] `app/src/main/AndroidManifest.xml` parses as XML.
+[ PASS ] MainActivity Kotlin external methods: 9.
+[ PASS ] AndroidEntry JNI exports: 9; no missing or extra function names.
+[ PASS ] Kotlin library name `aether3d` matches CMake shared-library target `aether3d`.
+[ PASS ] workbench.vert outputs match workbench.frag inputs by location/name/type.
+[ PASS ] grid.vert output matches grid.frag input by location/name/type.
+[ PASS ] overlay.vert output matches overlay.frag input by location/name/type.
+[ PASS ] GPUVertex locations/offsets: position 0, normal 12, UV 24; size 32.
+[ PASS ] OverlayVertex locations/offsets: position 0, color 12; size 28.
+[ PASS ] Descriptor set 0 binding 0 = Frame UBO; binding 1 = dynamic Draw UBO.
+[ PASS ] Frame UBO and Draw UBO layouts match protected static assertions (160 bytes each).
+[ PASS ] Grid push constant size 16 bytes; Overlay push constant size 80 bytes; maximum is <=128.
+[ PASS ] Android ABI is arm64-v8a and Gradle CMake args disable native tests.
+[ PASS ] 107 protected Stage01–04C files match Stage04C SHA-256 values exactly.
+[ PASS ] 17 modified existing files are all in the user-authorized edit scope; 0 outside-scope modifications.
+
+C. STAGE 04D HOST BUILD GATES
+Release -O2 configure:
+[ PASS ] CMake configure/generate completed with GCC 14.2.0, CMake 3.31.6, Ninja 1.12.1, `-Wall -Wextra -Werror`, and `-O2 -DNDEBUG`.
+
+Release build / test:
+[ INCOMPLETE ] Native CMake build was attempted and incrementally resumed. The execution time limit terminated it before the test executable linked. Latest captured incremental run reached 11/85 Ninja actions. No complete Stage04D native test executable and no Stage04D CTest results exist.
+[ NOT RUN ] Full native test suite for Stage04D (228 expected tests).
+
+Debug sanitizers:
+[ NOT RUN ] Debug build with ASan/UBSan and `detect_leaks=1`.
+[ NOT RUN ] Full 228-test sanitizer execution.
+
+Historical baseline only (not a Stage04D result): Stage04C's own `BUILD_VERIFICATION_Stage04C.txt` records 228/228 Release and 228/228 Debug ASan/UBSan+LSan tests passing with zero test failures and no sanitizer diagnostics.
+
+D. ANDROID BUILD GATES
+[ NOT RUN ] `glslc --target-env=vulkan1.1` compilation of the six GLSL shaders; glslc/NDK are missing.
+[ NOT RUN ] Android NDK CMake configure and `arm64-v8a` cross-compile; Android NDK/SDK are missing.
+[ NOT RUN ] Gradle `:app:assembleDebug`; Gradle/Android SDK are missing.
+[ NOT PRODUCED ] `app-debug.apk`.
+[ NOT RUN ] APK installation, Activity startup, Vulkan device initialization, GPU rendering, Adreno/Mali tests.
+
+E. INTERPRETATION
+The PASS entries above are source/static integrity and syntax checks only. They do not satisfy the Stage04D release conditions requiring two fresh 228/228 host test passes plus a successful NDK/Gradle cloud build. The cloud workflow must be run from GitHub Actions to obtain those results and the APK artifact.

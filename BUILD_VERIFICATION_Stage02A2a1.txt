@@ -1,0 +1,42 @@
+Aether3D Stage 02A-2a-1 Build Verification
+Date: 2026-12-28
+Compiler: GCC 14.2.0
+CMake: 3.31.6
+Generator: Ninja
+Configuration: -DAETHER_BUILD_TESTS=ON -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+Strict flags: -Wall -Wextra -Werror
+Clean build exit code: 0
+[1/1] Cleaning all built files...
+Cleaning... 59 files.
+[1/32] Scanning /mnt/data/Aether3D/engine/engine_core/src/TouchInput.cpp for CXX dependencies
+[2/32] Scanning /mnt/data/Aether3D/third_party/offline_shims/gtest_main.cpp for CXX dependencies
+[3/32] Scanning /mnt/data/Aether3D/engine/engine_geometry/src/Raycaster.cpp for CXX dependencies
+[4/32] Scanning /mnt/data/Aether3D/engine/engine_geometry/src/BMesh.cpp for CXX dependencies
+[5/32] Scanning /mnt/data/Aether3D/engine/engine_geometry/src/Triangulation.cpp for CXX dependencies
+[6/32] Scanning /mnt/data/Aether3D/engine/engine_geometry/src/SpatialBVH.cpp for CXX dependencies
+[7/32] Scanning /mnt/data/Aether3D/engine/engine_geometry/src/ModelingOps.cpp for CXX dependencies
+[8/32] Generating CXX dyndep file CMakeFiles/gtest_main.dir/CXX.dd
+[9/32] Generating CXX dyndep file engine/engine_core/CMakeFiles/engine_core.dir/CXX.dd
+[10/32] Scanning /mnt/data/Aether3D/engine/engine_ui/src/ThumbZone.cpp for CXX dependencies
+[11/32] Generating CXX dyndep file engine/engine_geometry/CMakeFiles/engine_geometry.dir/CXX.dd
+[12/32] Generating CXX dyndep file engine/engine_ui/CMakeFiles/engine_ui.dir/CXX.dd
+[13/32] Scanning /mnt/data/Aether3D/tests/native/TouchInputTests.cpp for CXX dependencies
+[14/32] Scanning /mnt/data/Aether3D/tests/native/RaycasterTests.cpp for CXX dependencies
+[15/32] Scanning /mnt/data/Aether3D/tests/native/GeometryTopologyTests.cpp for CXX dependencies
+[16/32] Building CXX object engine/engine_core/CMakeFiles/engine_core.dir/src/TouchInput.cpp.o
+[17/32] Building CXX object CMakeFiles/gtest_main.dir/third_party/offline_shims/gtest_main.cpp.o
+[18/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/Raycaster.cpp.o
+[19/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/Triangulation.cpp.o
+[20/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/SpatialBVH.cpp.o
+[21/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/BMesh.cpp.o
+[22/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/ModelingOps.cpp.o
+[23/32] Generating CXX dyndep file tests/native/CMakeFiles/aether_native_tests.dir/CXX.dd
+[24/32] Linking CXX static library libgtest_main.a
+[25/32] Linking CXX static library engine/engine_core/libengine_core.a
+[26/32] Linking CXX static library engine/engine_geometry/libengine_geometry.a
+[27/32] Building CXX object engine/engine_ui/CMakeFiles/engine_ui.dir/src/ThumbZone.cpp.o
+[28/32] Linking CXX static library engine/engine_ui/libengine_ui.a
+[29/32] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/RaycasterTests.cpp.o
+[30/32] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/TouchInputTests.cpp.o
+[31/32] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/GeometryTopologyTests.cpp.o
+[32/32] Linking CXX executable tests/native/aether_native_tests

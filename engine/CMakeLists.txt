@@ -1,0 +1,7 @@
+add_subdirectory(engine_core)
+add_subdirectory(engine_geometry)
+add_subdirectory(engine_scene)
+add_subdirectory(engine_ui)
+add_subdirectory(engine_editor)
+add_subdirectory(engine_vulkan)
+add_subdirectory(engine_io)

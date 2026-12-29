@@ -1,0 +1,82 @@
+Aether3D — Stage 04C Build and Integrity Verification
+Date: 2026-12-29
+Source baseline: Aether3D-Stage04B-source.zip
+
+HOST ENVIRONMENT
+- Host architecture: Linux x86_64
+- GCC: 14.2.0
+- CMake: 3.31.6
+- Ninja: 1.12.1
+- Offline dependency mode: AETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+
+RELEASE CONFIGURATION (EFFECTIVE -O2)
+Command:
+  cmake -S . -B build-release -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_CXX_FLAGS="-Wall -Wextra -Werror" \
+    -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG"
+
+Build command:
+  ninja -C build-release -j 3 aether_native_tests
+Build result: EXIT_CODE 0
+Compiler diagnostics: no warnings or errors; warnings are errors via -Werror.
+The generated compiler invocation was checked and contains -O2 (not CMake's default -O3).
+
+Test command:
+  ./build-release/tests/native/aether_native_tests
+Test result: 228 tests, 0 failures, EXIT_CODE 0.
+Composition: 212 Stage 04B tests + 16 Stage 04C tests.
+See TEST_RESULTS_Stage04C.txt for the complete per-test PASS output.
+
+DEBUG SANITIZER CONFIGURATION
+Configured with:
+  -DCMAKE_BUILD_TYPE=Debug
+  -DAETHER_BUILD_TESTS=ON
+  -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON
+  -DCMAKE_CXX_FLAGS="-Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer"
+  -DCMAKE_CXX_FLAGS_DEBUG="-O1 -g0"
+  -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined"
+  -DCMAKE_SHARED_LINKER_FLAGS="-fsanitize=address,undefined"
+
+Build command:
+  ninja -C build-debug-asan -j 3 aether_native_tests
+Build result: EXIT_CODE 0
+Compiler diagnostics: no warnings or errors; warnings are errors via -Werror.
+
+Test command:
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:strict_string_checks=1 \
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+  ./build-debug-asan/tests/native/aether_native_tests
+Test result: 228 tests, 0 failures, EXIT_CODE 0.
+AddressSanitizer, UndefinedBehaviorSanitizer and LeakSanitizer emitted no diagnostics; leak detection was explicitly enabled with detect_leaks=1.
+The complete per-test Debug PASS output is appended in TEST_RESULTS_Stage04C.txt.
+
+PROTECTED-SOURCE SHA-256 AUDIT
+Compared every regular file in Aether3D-Stage04B-source.zip with the working source tree.
+- Original files in archive: 165
+- Original files byte-identical: 162
+- Original files changed: 3
+- Changed originals, all explicitly permitted:
+    engine/CMakeLists.txt
+    tests/native/CMakeLists.txt
+    ARCHITECTURE_STATE.md
+- Missing original files: 0
+- Unexpected original-file changes outside allowlist: 0
+- Root README.md: unchanged
+- New Stage 04C implementation/build-guide files: 13 (five public headers, five implementation sources, module CMakeLists, ProjectIoTests.cpp, BUILD_ANDROID_AND_UPSTREAM.md)
+- Additional verification records: 2 (BUILD_VERIFICATION_Stage04C.txt, TEST_RESULTS_Stage04C.txt); total new files in final source package: 15
+- No original C++/header/shader/app/native-test/offline-shim file was modified.
+
+EXTERNAL VERIFICATION MATRIX
+- Upstream GLM/GoogleTest mode (AETHER_USE_BUNDLED_FALLBACK_DEPS=OFF): NOT RUN.
+- glslc and spirv-val: unavailable; six shader source files are present, SPIR-V compilation NOT RUN.
+- Android SDK/NDK, Gradle and adb: unavailable; APK build/install NOT RUN.
+- Gradle wrapper scripts: not present in the source archive; BUILD_ANDROID_AND_UPSTREAM.md describes creating a local wrapper.
+- Physical Adreno/Mali tests: NOT RUN (no device attached).
+
+LIMITATIONS RECORDED
+- The Stage 04B runtime BMesh stores per-loop UV coordinate vectors but has no UV-layer name/metadata structure. AETH preserves all available UV vectors and their counts; nonexistent UV layer names cannot be preserved.
+- Stage 04C implementation and both requested host-offline test gates are complete: 228/228 Release and 228/228 Debug ASan/UBSan+LSan. Upstream dependency, Android, SPIR-V and physical-device checks remain external.
+- Final source ZIP was checked with `unzip -t`; no build directories are included.

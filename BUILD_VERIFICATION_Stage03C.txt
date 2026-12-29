@@ -1,0 +1,94 @@
+AETHER3D — STAGE 03C BUILD VERIFICATION
+Date: 2026-12-29
+Source base: Aether3D-Stage03B-source.zip
+Build host: Linux x86_64, GCC 14.2.0, CMake 3.31.6, Ninja 1.12.1
+
+SCOPE
+- Stage 03C was implemented directly on the Stage03B source tree.
+- No separate baseline build was run.
+- Offline fallback dependencies were enabled: AETHER_USE_BUNDLED_FALLBACK_DEPS=ON.
+- Warnings were promoted to errors in both configurations (-Wall -Wextra -Werror).
+
+RELEASE CONFIGURATION
+Configure:
+  cmake -S Aether3D -B build-release -G Ninja \
+    -DCMAKE_BUILD_TYPE=Release \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_CXX_FLAGS= \
+    -DCMAKE_CXX_FLAGS_RELEASE="-O2 -DNDEBUG -Wall -Wextra -Werror" \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
+Build:
+  cmake --build build-release -j1
+Effective release compile flags included:
+  -O2 -DNDEBUG -Wall -Wextra -Werror -std=c++20
+Build exit code: 0
+Native test command:
+  build-release/tests/native/aether_native_tests
+Test exit code: 0
+Result: 182 tests, 182 passed, 0 failures.
+
+DEBUG + ASAN / UBSAN / LEAKSAN CONFIGURATION
+Configure:
+  cmake -S Aether3D -B build-debug-asan -G Ninja \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_CXX_FLAGS= \
+    -DCMAKE_CXX_FLAGS_DEBUG="-O1 -g0 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer" \
+    -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined" \
+    -DCMAKE_CXX_SCAN_FOR_MODULES=OFF
+Build:
+  cmake --build build-debug-asan -j2
+Effective debug compile flags included:
+  -O1 -g0 -Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer
+Runtime environment:
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+  UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+Native test command:
+  build-debug-asan/tests/native/aether_native_tests
+Build exit code: 0
+Test exit code: 0
+Result: 182 tests, 182 passed, 0 failures.
+Sanitizer result: no AddressSanitizer, UndefinedBehaviorSanitizer, or LeakSanitizer diagnostics.
+
+Note: This is a CMake Debug configuration with an instrumented -O1 build. It is not represented as an -O0 build.
+
+SOURCE INTEGRITY AUDIT
+Compared every original file in Aether3D-Stage03B-source.zip to the Stage03C working tree using SHA-256:
+- Original Stage03B files checked: 127
+- Missing original files: 0
+- Original files intentionally changed: 5
+- Original files unchanged byte-for-byte: 122
+- Original files changed outside the explicitly permitted source/build paths and requested architecture-state update: 0
+
+The five intentional existing-file updates were:
+  ARCHITECTURE_STATE.md (requested Stage 03 completion / Stage 04 readiness update)
+  engine/engine_scene/include/aether/scene/SceneGraph.hpp
+  engine/engine_scene/src/SceneGraph.cpp
+  engine/engine_scene/CMakeLists.txt
+  tests/native/CMakeLists.txt
+
+The other 122 original files match the Stage03B archive byte-for-byte. This includes the geometry engine, Transform and ModifierStack foundations, legacy native tests, and offline shims.
+
+Exactly nine Stage 03C implementation/test source files were added:
+  engine/engine_scene/include/aether/scene/CommandHistory.hpp
+  engine/engine_scene/src/CommandHistory.cpp
+  engine/engine_scene/include/aether/scene/ViewportCamera.hpp
+  engine/engine_scene/src/ViewportCamera.cpp
+  engine/engine_scene/include/aether/scene/TransformGizmo.hpp
+  engine/engine_scene/src/TransformGizmo.cpp
+  engine/engine_scene/include/aether/scene/RenderSceneBridge.hpp
+  engine/engine_scene/src/RenderSceneBridge.cpp
+  tests/native/ViewportAndUndoTests.cpp
+
+
+PLATFORM / INTEGRATION BOUNDARY
+- The Stage 03C scene-side bridge and its native tests were built and verified without Vulkan headers.
+- Android NDK/Gradle compilation, actual Android device input, upstream dependency mode (AETHER_USE_BUNDLED_FALLBACK_DEPS=OFF), and real Vulkan GPU submission/synchronization were not tested in this stage.
+
+FINAL SOURCE PACKAGE
+- Artifact: Aether3D-Stage03C-source.zip
+- Package contains the Aether3D source tree, Stage 03C verification reports, and architecture-state update.
+- Build directories and build outputs are excluded.
+- Archive integrity was checked with `unzip -t`; all entries passed and no compressed-data errors were reported.

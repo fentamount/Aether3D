@@ -1,0 +1,49 @@
+Aether3D — Stage 02B-4 Test Results
+Date: 2026-12-28
+Target: aether_native_tests
+
+FINAL RESULT
+  98 tests, 0 failures
+  EXIT_CODE: 0
+
+Composition
+  84 tests retained from Stage 02B-3
+  12 required Stage 02B-4 functional/rollback scenarios
+  2 deterministic randomized stress tests
+
+New Stage 02B-4 cases
+  1.  Knife.SplitSingleQuadVertToVertDiagonal
+  2.  Knife.SplitSingleQuadEdgeToEdgeWithInteriorBend
+  3.  Knife.MultiFaceCutAcrossCubeFacesNoTJunction
+  4.  Knife.ClosedPolylineAcrossCubeMiddleRing
+  5.  Knife.SnapsNearVertexAndEdgeWithoutSlivers
+  6.  Knife.PartialSelectionSplicesUncutNeighborNoTJunction
+  7.  Bisect.CubeMidplaneKeepBoth
+  8.  Bisect.CubeDiagonalThroughExistingVertices
+  9.  Bisect.CubeClearOuterWithFillCutProducesHalfCube
+ 10.  Bisect.ConcaveUShapeFaceSplitsAcrossBothLegs
+ 11.  Bisect.TorusTwoDisjointCapLoopsWithFillCut
+ 12.  Knife.RejectsInvalidInputsAndRollsBackCleanly
+ 13.  Knife.RandomizedFastInvariantStress
+ 14.  Bisect.RandomizedFastInvariantStress
+
+Coverage summary
+- Knife: vertex-to-vertex and edge-to-edge cuts, bent interior hit, multi-face propagation, closed path, snapping, uncut-neighbor edge splice, UV/weight interpolation, rollback, and topology invariants.
+- Bisect: keep-both midplane split, plane through existing vertices, clear-and-fill half cube, concave U-face chords, disjoint torus cap loops, rollback, and topology invariants.
+- Geometry assertions cover face triangulation, positive face area, finite UVs/weights, boundary/non-manifold/winding counts, Euler characteristic, selected signed volumes, and GPU mesh completeness for the fixtures.
+- Protected Stage 02B-3 operator/test source files remain unchanged.
+
+Randomized stress
+- Knife: 24 deterministic cases (fixed seed in test source).
+- Bisect: 12 deterministic cases (fixed seed in test source).
+- All test assertions passed; zero reported invariant violations.
+
+Sanitizers
+- AddressSanitizer and UndefinedBehaviorSanitizer build: all 98 tests passed.
+- ASan leak detection enabled for final run; UBSan configured to halt on first error.
+- No sanitizer diagnostics; process exit code 0.
+
+Build mode status
+- Bundled fallback dependencies ON: strict -Wall -Wextra -Werror build and tests PASS.
+- Upstream dependencies OFF: pending. Configure could not fetch GLM 1.0.1 because the sandbox could not resolve github.com; upstream compilation/tests were not run.
+- Android NDK/Gradle checks: not run.

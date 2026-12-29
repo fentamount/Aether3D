@@ -1,0 +1,288 @@
+===== OFFLINE =====
+[ PASS ] Raycaster.HitsFrontFaceOfAabb
+[ PASS ] Raycaster.RejectsParallelRayOutsideSlab
+[ PASS ] UI.PlacesRightHandedMenuInsideSafeArea
+[ PASS ] TouchInput.FirstSinglePointerIsSelect
+[ PASS ] TouchInput.TwoPointersProducePinchScale
+[ PASS ] BMesh.BuildsRadialCyclesForQuad
+[ PASS ] BMesh.ExtrudeFaceCreatesClosedPrism
+[ PASS ] Triangulation.EarClipsPentagon
+[ PASS ] DirtyCache.RebuildsAfterVertexEdit
+[ PASS ] BevelOptions.RejectsInvalidSegments
+[ PASS ] BVH.RayHitsTriangle
+[ PASS ] PoolAllocator.RecyclesSlotsWithoutGrowthAndRejectsStaleHandles
+[ PASS ] EulerOps.SplitEdgePreservesManifoldAndInterpolatesUV
+[ PASS ] TopologyV2.DetectsWindingConflictAndFixesWithRecalcNormals
+[ PASS ] TopologyV2.ClassifiesBoundaryManifoldAndNonManifoldEdges
+[ PASS ] Transaction.RollbackRestoresStateAndRevision
+[ PASS ] Transaction.RollbackPreservesExactHandlesGenerationsAndFreeList
+[ PASS ] Winding.FlipInPlacePreservesFaceLoopHandlesAndUVs
+[ PASS ] EulerOps.JoinEdgeKillVertOnManifoldFacesRestoresQuad
+[ PASS ] EulerOps.JoinEdgeKillVertRejectsDegenerateTriangleSafely
+[ PASS ] BevelProfile.SuperellipseEndpointsAndProfileVariation
+[ PASS ] BevelStage02A2a1.EmptySelectionIsRejected
+[ PASS ] BevelStage02A2a1.StaleHandleIsRejectedWithoutMutation
+[ PASS ] BevelStage02A2a1.ClosedManifoldSingleEdgeBuildsValence3Bevel
+[ PASS ] BevelStage02A2a1.BoundaryEdgeIsRejectedAndRollsBack
+[ PASS ] Bevel.SingleEdgeCubeGeometryAndEuler
+[ PASS ] Bevel.PreservesUVWeightsAndRebuildsGpuMesh
+[ PASS ] Bevel.GeometricProfileCurveVariation
+[ PASS ] Bevel.OneWayValenceFourTerminalCap
+[ PASS ] Bevel.CoplanarValenceFourRejectsCleanly
+[ PASS ] Bevel.BatchDisjointEdgesSharingFace
+[ PASS ] Bevel.TwoWayMiterAdjacentCubeEdges
+[ PASS ] Bevel.TwoWayStraightChainAcrossValenceFour
+[ PASS ] Bevel.TwoWayClosedTopRingCube
+[ PASS ] Bevel.SelfIntersectionGuardRejectsExtremeConcaveOverlap
+[ PASS ] Bevel.FullCubeAllEdges
+[ PASS ] Bevel.PentagonalPrismAllEdges
+[ PASS ] Bevel.FourWayCornerOctahedron
+[ PASS ] Bevel.MixedThreeWayCornerAndOneWayTerminals
+[ PASS ] Bevel.ClampOverlapPreventsInversionOnCubeAllEdges
+[ PASS ] Bevel.ClampOverlapFixesExtremeConcaveMultiEdge
+[ PASS ] Bevel.OpenBoundaryFlatAndFoldedSheet
+[ PASS ] Bevel.RejectsBoundaryEdgeAsSelectedInput
+[ PASS ] Poke.CubeAllFacesWithOffsetPreservesManifoldAndUV
+[ PASS ] Poke.PentagonNgonProducesFiveTriangles
+[ PASS ] Poke.RelativeOffsetBoundsCenterAndStaleRejection
+[ PASS ] Poke.ZeroAreaFaceRollsBackWholeBatch
+[ PASS ] TrisToQuads.RestoresTriangulatedCubeToSixQuads
+[ PASS ] TrisToQuads.RespectsSeamAndAngleThresholds
+[ PASS ] TrisToQuads.RejectsConcaveDartPair
+[ PASS ] TrisToQuads.UvSeamBlocksJoinAndTinyMeshStillJoins
+[ PASS ] MergeByDistance.WeldsSplitOpenQuadsIntoManifoldSheet
+[ PASS ] MergeByDistance.CollapsesTinySliverFaceAndCleansDegenerate
+[ PASS ] MergeByDistance.PreservesUnselectedAndNoOpOnZeroMatches
+[ PASS ] MergeByDistance.UnselectedTargetsKeepPositionAndStaySeparate
+[ PASS ] MergeByDistance.DuplicatePinchedAndWireGeometry
+[ PASS ] Extrude.RegionSingleFaceOnCube
+[ PASS ] Extrude.RegionMultiFaceAdjacentIsland
+[ PASS ] Extrude.IndividualAdjacentFacesCreatesSplitWalls
+[ PASS ] Extrude.OpenQuadSheetClosesIntoWatertightPrism
+[ PASS ] Extrude.ClosedShellAndOpenWithoutClosing
+[ PASS ] Extrude.InvalidInputRollsBack
+[ PASS ] Inset.IndividualCubeAllFacesWithDepth
+[ PASS ] Inset.RegionAdjacentFacesSharesInteriorEdge
+[ PASS ] Inset.OpenMeshUseBoundaryTrueVsFalse
+[ PASS ] Inset.ClampPreventsInversionOnExtremeThickness
+[ PASS ] Inset.OutsetCenterFaceOnGridAndCubeFace
+[ PASS ] Inset.OutsetOnOpenBoundaryRejectsAndRollsBackCleanly
+[ PASS ] Inset.ZeroNoopDepthOnlyAndSeamCarried
+[ PASS ] Inset.OutsetAcrossCubeEdgeStaysOnNeighbourFaces
+[ PASS ] Inset.ConcaveFaceClampStaysSimple
+71 tests, 0 failures
+EXIT_CODE: 0
+
+===== FALLBACK_DEPS=OFF =====
+Running main() from /tmp/v_off/_deps/googletest-src/googletest/src/gtest_main.cc
+[==========] Running 71 tests from 21 test suites.
+[----------] Global test environment set-up.
+[----------] 2 tests from Raycaster
+[ RUN      ] Raycaster.HitsFrontFaceOfAabb
+[       OK ] Raycaster.HitsFrontFaceOfAabb (0 ms)
+[ RUN      ] Raycaster.RejectsParallelRayOutsideSlab
+[       OK ] Raycaster.RejectsParallelRayOutsideSlab (0 ms)
+[----------] 2 tests from Raycaster (0 ms total)
+
+[----------] 1 test from UI
+[ RUN      ] UI.PlacesRightHandedMenuInsideSafeArea
+[       OK ] UI.PlacesRightHandedMenuInsideSafeArea (0 ms)
+[----------] 1 test from UI (0 ms total)
+
+[----------] 2 tests from TouchInput
+[ RUN      ] TouchInput.FirstSinglePointerIsSelect
+[       OK ] TouchInput.FirstSinglePointerIsSelect (0 ms)
+[ RUN      ] TouchInput.TwoPointersProducePinchScale
+[       OK ] TouchInput.TwoPointersProducePinchScale (0 ms)
+[----------] 2 tests from TouchInput (0 ms total)
+
+[----------] 2 tests from BMesh
+[ RUN      ] BMesh.BuildsRadialCyclesForQuad
+[       OK ] BMesh.BuildsRadialCyclesForQuad (0 ms)
+[ RUN      ] BMesh.ExtrudeFaceCreatesClosedPrism
+[       OK ] BMesh.ExtrudeFaceCreatesClosedPrism (0 ms)
+[----------] 2 tests from BMesh (0 ms total)
+
+[----------] 1 test from Triangulation
+[ RUN      ] Triangulation.EarClipsPentagon
+[       OK ] Triangulation.EarClipsPentagon (0 ms)
+[----------] 1 test from Triangulation (0 ms total)
+
+[----------] 1 test from DirtyCache
+[ RUN      ] DirtyCache.RebuildsAfterVertexEdit
+[       OK ] DirtyCache.RebuildsAfterVertexEdit (0 ms)
+[----------] 1 test from DirtyCache (0 ms total)
+
+[----------] 1 test from BevelOptions
+[ RUN      ] BevelOptions.RejectsInvalidSegments
+[       OK ] BevelOptions.RejectsInvalidSegments (0 ms)
+[----------] 1 test from BevelOptions (0 ms total)
+
+[----------] 1 test from BVH
+[ RUN      ] BVH.RayHitsTriangle
+[       OK ] BVH.RayHitsTriangle (0 ms)
+[----------] 1 test from BVH (0 ms total)
+
+[----------] 1 test from PoolAllocator
+[ RUN      ] PoolAllocator.RecyclesSlotsWithoutGrowthAndRejectsStaleHandles
+[       OK ] PoolAllocator.RecyclesSlotsWithoutGrowthAndRejectsStaleHandles (91 ms)
+[----------] 1 test from PoolAllocator (91 ms total)
+
+[----------] 3 tests from EulerOps
+[ RUN      ] EulerOps.SplitEdgePreservesManifoldAndInterpolatesUV
+[       OK ] EulerOps.SplitEdgePreservesManifoldAndInterpolatesUV (0 ms)
+[ RUN      ] EulerOps.JoinEdgeKillVertOnManifoldFacesRestoresQuad
+[       OK ] EulerOps.JoinEdgeKillVertOnManifoldFacesRestoresQuad (0 ms)
+[ RUN      ] EulerOps.JoinEdgeKillVertRejectsDegenerateTriangleSafely
+[       OK ] EulerOps.JoinEdgeKillVertRejectsDegenerateTriangleSafely (0 ms)
+[----------] 3 tests from EulerOps (0 ms total)
+
+[----------] 2 tests from TopologyV2
+[ RUN      ] TopologyV2.DetectsWindingConflictAndFixesWithRecalcNormals
+[       OK ] TopologyV2.DetectsWindingConflictAndFixesWithRecalcNormals (0 ms)
+[ RUN      ] TopologyV2.ClassifiesBoundaryManifoldAndNonManifoldEdges
+[       OK ] TopologyV2.ClassifiesBoundaryManifoldAndNonManifoldEdges (0 ms)
+[----------] 2 tests from TopologyV2 (0 ms total)
+
+[----------] 2 tests from Transaction
+[ RUN      ] Transaction.RollbackRestoresStateAndRevision
+[       OK ] Transaction.RollbackRestoresStateAndRevision (0 ms)
+[ RUN      ] Transaction.RollbackPreservesExactHandlesGenerationsAndFreeList
+[       OK ] Transaction.RollbackPreservesExactHandlesGenerationsAndFreeList (0 ms)
+[----------] 2 tests from Transaction (0 ms total)
+
+[----------] 1 test from Winding
+[ RUN      ] Winding.FlipInPlacePreservesFaceLoopHandlesAndUVs
+[       OK ] Winding.FlipInPlacePreservesFaceLoopHandlesAndUVs (0 ms)
+[----------] 1 test from Winding (0 ms total)
+
+[----------] 1 test from BevelProfile
+[ RUN      ] BevelProfile.SuperellipseEndpointsAndProfileVariation
+[       OK ] BevelProfile.SuperellipseEndpointsAndProfileVariation (0 ms)
+[----------] 1 test from BevelProfile (0 ms total)
+
+[----------] 4 tests from BevelStage02A2a1
+[ RUN      ] BevelStage02A2a1.EmptySelectionIsRejected
+[       OK ] BevelStage02A2a1.EmptySelectionIsRejected (0 ms)
+[ RUN      ] BevelStage02A2a1.StaleHandleIsRejectedWithoutMutation
+[       OK ] BevelStage02A2a1.StaleHandleIsRejectedWithoutMutation (0 ms)
+[ RUN      ] BevelStage02A2a1.ClosedManifoldSingleEdgeBuildsValence3Bevel
+[       OK ] BevelStage02A2a1.ClosedManifoldSingleEdgeBuildsValence3Bevel (0 ms)
+[ RUN      ] BevelStage02A2a1.BoundaryEdgeIsRejectedAndRollsBack
+[       OK ] BevelStage02A2a1.BoundaryEdgeIsRejectedAndRollsBack (0 ms)
+[----------] 4 tests from BevelStage02A2a1 (0 ms total)
+
+[----------] 18 tests from Bevel
+[ RUN      ] Bevel.SingleEdgeCubeGeometryAndEuler
+[       OK ] Bevel.SingleEdgeCubeGeometryAndEuler (1 ms)
+[ RUN      ] Bevel.PreservesUVWeightsAndRebuildsGpuMesh
+[       OK ] Bevel.PreservesUVWeightsAndRebuildsGpuMesh (0 ms)
+[ RUN      ] Bevel.GeometricProfileCurveVariation
+[       OK ] Bevel.GeometricProfileCurveVariation (1 ms)
+[ RUN      ] Bevel.OneWayValenceFourTerminalCap
+[       OK ] Bevel.OneWayValenceFourTerminalCap (1 ms)
+[ RUN      ] Bevel.CoplanarValenceFourRejectsCleanly
+[       OK ] Bevel.CoplanarValenceFourRejectsCleanly (0 ms)
+[ RUN      ] Bevel.BatchDisjointEdgesSharingFace
+[       OK ] Bevel.BatchDisjointEdgesSharingFace (2 ms)
+[ RUN      ] Bevel.TwoWayMiterAdjacentCubeEdges
+[       OK ] Bevel.TwoWayMiterAdjacentCubeEdges (1 ms)
+[ RUN      ] Bevel.TwoWayStraightChainAcrossValenceFour
+[       OK ] Bevel.TwoWayStraightChainAcrossValenceFour (1 ms)
+[ RUN      ] Bevel.TwoWayClosedTopRingCube
+[       OK ] Bevel.TwoWayClosedTopRingCube (1 ms)
+[ RUN      ] Bevel.SelfIntersectionGuardRejectsExtremeConcaveOverlap
+[       OK ] Bevel.SelfIntersectionGuardRejectsExtremeConcaveOverlap (39 ms)
+[ RUN      ] Bevel.FullCubeAllEdges
+[       OK ] Bevel.FullCubeAllEdges (8507 ms)
+[ RUN      ] Bevel.PentagonalPrismAllEdges
+[       OK ] Bevel.PentagonalPrismAllEdges (5 ms)
+[ RUN      ] Bevel.FourWayCornerOctahedron
+[       OK ] Bevel.FourWayCornerOctahedron (7 ms)
+[ RUN      ] Bevel.MixedThreeWayCornerAndOneWayTerminals
+[       OK ] Bevel.MixedThreeWayCornerAndOneWayTerminals (2 ms)
+[ RUN      ] Bevel.ClampOverlapPreventsInversionOnCubeAllEdges
+[       OK ] Bevel.ClampOverlapPreventsInversionOnCubeAllEdges (36 ms)
+[ RUN      ] Bevel.ClampOverlapFixesExtremeConcaveMultiEdge
+[       OK ] Bevel.ClampOverlapFixesExtremeConcaveMultiEdge (2 ms)
+[ RUN      ] Bevel.OpenBoundaryFlatAndFoldedSheet
+[       OK ] Bevel.OpenBoundaryFlatAndFoldedSheet (3 ms)
+[ RUN      ] Bevel.RejectsBoundaryEdgeAsSelectedInput
+[       OK ] Bevel.RejectsBoundaryEdgeAsSelectedInput (0 ms)
+[----------] 18 tests from Bevel (8616 ms total)
+
+[----------] 4 tests from Poke
+[ RUN      ] Poke.CubeAllFacesWithOffsetPreservesManifoldAndUV
+[       OK ] Poke.CubeAllFacesWithOffsetPreservesManifoldAndUV (0 ms)
+[ RUN      ] Poke.PentagonNgonProducesFiveTriangles
+[       OK ] Poke.PentagonNgonProducesFiveTriangles (0 ms)
+[ RUN      ] Poke.RelativeOffsetBoundsCenterAndStaleRejection
+[       OK ] Poke.RelativeOffsetBoundsCenterAndStaleRejection (0 ms)
+[ RUN      ] Poke.ZeroAreaFaceRollsBackWholeBatch
+[       OK ] Poke.ZeroAreaFaceRollsBackWholeBatch (0 ms)
+[----------] 4 tests from Poke (1 ms total)
+
+[----------] 4 tests from TrisToQuads
+[ RUN      ] TrisToQuads.RestoresTriangulatedCubeToSixQuads
+[       OK ] TrisToQuads.RestoresTriangulatedCubeToSixQuads (0 ms)
+[ RUN      ] TrisToQuads.RespectsSeamAndAngleThresholds
+[       OK ] TrisToQuads.RespectsSeamAndAngleThresholds (0 ms)
+[ RUN      ] TrisToQuads.RejectsConcaveDartPair
+[       OK ] TrisToQuads.RejectsConcaveDartPair (0 ms)
+[ RUN      ] TrisToQuads.UvSeamBlocksJoinAndTinyMeshStillJoins
+[       OK ] TrisToQuads.UvSeamBlocksJoinAndTinyMeshStillJoins (0 ms)
+[----------] 4 tests from TrisToQuads (1 ms total)
+
+[----------] 5 tests from MergeByDistance
+[ RUN      ] MergeByDistance.WeldsSplitOpenQuadsIntoManifoldSheet
+[       OK ] MergeByDistance.WeldsSplitOpenQuadsIntoManifoldSheet (0 ms)
+[ RUN      ] MergeByDistance.CollapsesTinySliverFaceAndCleansDegenerate
+[       OK ] MergeByDistance.CollapsesTinySliverFaceAndCleansDegenerate (0 ms)
+[ RUN      ] MergeByDistance.PreservesUnselectedAndNoOpOnZeroMatches
+[       OK ] MergeByDistance.PreservesUnselectedAndNoOpOnZeroMatches (0 ms)
+[ RUN      ] MergeByDistance.UnselectedTargetsKeepPositionAndStaySeparate
+[       OK ] MergeByDistance.UnselectedTargetsKeepPositionAndStaySeparate (0 ms)
+[ RUN      ] MergeByDistance.DuplicatePinchedAndWireGeometry
+[       OK ] MergeByDistance.DuplicatePinchedAndWireGeometry (0 ms)
+[----------] 5 tests from MergeByDistance (1 ms total)
+
+[----------] 6 tests from Extrude
+[ RUN      ] Extrude.RegionSingleFaceOnCube
+[       OK ] Extrude.RegionSingleFaceOnCube (0 ms)
+[ RUN      ] Extrude.RegionMultiFaceAdjacentIsland
+[       OK ] Extrude.RegionMultiFaceAdjacentIsland (1 ms)
+[ RUN      ] Extrude.IndividualAdjacentFacesCreatesSplitWalls
+[       OK ] Extrude.IndividualAdjacentFacesCreatesSplitWalls (0 ms)
+[ RUN      ] Extrude.OpenQuadSheetClosesIntoWatertightPrism
+[       OK ] Extrude.OpenQuadSheetClosesIntoWatertightPrism (1 ms)
+[ RUN      ] Extrude.ClosedShellAndOpenWithoutClosing
+[       OK ] Extrude.ClosedShellAndOpenWithoutClosing (1 ms)
+[ RUN      ] Extrude.InvalidInputRollsBack
+[       OK ] Extrude.InvalidInputRollsBack (0 ms)
+[----------] 6 tests from Extrude (4 ms total)
+
+[----------] 9 tests from Inset
+[ RUN      ] Inset.IndividualCubeAllFacesWithDepth
+[       OK ] Inset.IndividualCubeAllFacesWithDepth (1 ms)
+[ RUN      ] Inset.RegionAdjacentFacesSharesInteriorEdge
+[       OK ] Inset.RegionAdjacentFacesSharesInteriorEdge (0 ms)
+[ RUN      ] Inset.OpenMeshUseBoundaryTrueVsFalse
+[       OK ] Inset.OpenMeshUseBoundaryTrueVsFalse (0 ms)
+[ RUN      ] Inset.ClampPreventsInversionOnExtremeThickness
+[       OK ] Inset.ClampPreventsInversionOnExtremeThickness (1 ms)
+[ RUN      ] Inset.OutsetCenterFaceOnGridAndCubeFace
+[       OK ] Inset.OutsetCenterFaceOnGridAndCubeFace (1 ms)
+[ RUN      ] Inset.OutsetOnOpenBoundaryRejectsAndRollsBackCleanly
+[       OK ] Inset.OutsetOnOpenBoundaryRejectsAndRollsBackCleanly (0 ms)
+[ RUN      ] Inset.ZeroNoopDepthOnlyAndSeamCarried
+[       OK ] Inset.ZeroNoopDepthOnlyAndSeamCarried (0 ms)
+[ RUN      ] Inset.OutsetAcrossCubeEdgeStaysOnNeighbourFaces
+[       OK ] Inset.OutsetAcrossCubeEdgeStaysOnNeighbourFaces (0 ms)
+[ RUN      ] Inset.ConcaveFaceClampStaysSimple
+[       OK ] Inset.ConcaveFaceClampStaysSimple (0 ms)
+[----------] 9 tests from Inset (7 ms total)
+
+[----------] Global test environment tear-down
+[==========] 71 tests from 21 test suites ran. (8725 ms total)
+[  PASSED  ] 71 tests.
+EXIT_CODE: 0

@@ -1,0 +1,65 @@
+Aether3D Stage 02A-2a-2B clean offline build verification
+DATE: 2026-12-28
+COMPILER: g++-14 (Ubuntu 14.2.0-4ubuntu2~24.04.2) 14.2.0
+cmake version 3.28.3
+NINJA: 1.11.1
+
+COMMAND:
+cmake -S . -B "$1" -G Ninja -DAETHER_BUILD_TESTS=ON -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON -DCMAKE_CXX_COMPILER=/usr/bin/g++-14 -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror' && cmake --build "$1" -j2
+
+-- The C compiler identification is GNU 13.3.0
+-- The CXX compiler identification is GNU 14.2.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/g++-14 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Configuring done (0.2s)
+-- Generating done (0.0s)
+-- Build files have been written to: /home/claude/work/rel2
+[1/32] Scanning /home/claude/work/b/Aether3D/engine/engine_core/src/TouchInput.cpp for CXX dependencies
+[2/32] Generating CXX dyndep file engine/engine_core/CMakeFiles/engine_core.dir/CXX.dd
+[3/32] Scanning /home/claude/work/b/Aether3D/third_party/offline_shims/gtest_main.cpp for CXX dependencies
+[4/32] Generating CXX dyndep file CMakeFiles/gtest_main.dir/CXX.dd
+[5/32] Building CXX object engine/engine_core/CMakeFiles/engine_core.dir/src/TouchInput.cpp.o
+[6/32] Linking CXX static library engine/engine_core/libengine_core.a
+[7/32] Scanning /home/claude/work/b/Aether3D/engine/engine_geometry/src/Raycaster.cpp for CXX dependencies
+[8/32] Scanning /home/claude/work/b/Aether3D/engine/engine_geometry/src/BMesh.cpp for CXX dependencies
+[9/32] Building CXX object CMakeFiles/gtest_main.dir/third_party/offline_shims/gtest_main.cpp.o
+[10/32] Scanning /home/claude/work/b/Aether3D/engine/engine_geometry/src/Triangulation.cpp for CXX dependencies
+[11/32] Linking CXX static library libgtest_main.a
+[12/32] Scanning /home/claude/work/b/Aether3D/engine/engine_geometry/src/SpatialBVH.cpp for CXX dependencies
+[13/32] Scanning /home/claude/work/b/Aether3D/engine/engine_geometry/src/ModelingOps.cpp for CXX dependencies
+[14/32] Generating CXX dyndep file engine/engine_geometry/CMakeFiles/engine_geometry.dir/CXX.dd
+[15/32] Scanning /home/claude/work/b/Aether3D/engine/engine_ui/src/ThumbZone.cpp for CXX dependencies
+[16/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/Raycaster.cpp.o
+[17/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/Triangulation.cpp.o
+[18/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/SpatialBVH.cpp.o
+[19/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/BMesh.cpp.o
+[20/32] Generating CXX dyndep file engine/engine_ui/CMakeFiles/engine_ui.dir/CXX.dd
+[21/32] Building CXX object engine/engine_ui/CMakeFiles/engine_ui.dir/src/ThumbZone.cpp.o
+[22/32] Linking CXX static library engine/engine_ui/libengine_ui.a
+[23/32] Scanning /home/claude/work/b/Aether3D/tests/native/RaycasterTests.cpp for CXX dependencies
+[24/32] Scanning /home/claude/work/b/Aether3D/tests/native/TouchInputTests.cpp for CXX dependencies
+[25/32] Scanning /home/claude/work/b/Aether3D/tests/native/GeometryTopologyTests.cpp for CXX dependencies
+[26/32] Generating CXX dyndep file tests/native/CMakeFiles/aether_native_tests.dir/CXX.dd
+[27/32] Building CXX object engine/engine_geometry/CMakeFiles/engine_geometry.dir/src/ModelingOps.cpp.o
+[28/32] Linking CXX static library engine/engine_geometry/libengine_geometry.a
+[29/32] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/RaycasterTests.cpp.o
+[30/32] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/TouchInputTests.cpp.o
+[31/32] Building CXX object tests/native/CMakeFiles/aether_native_tests.dir/GeometryTopologyTests.cpp.o
+[32/32] Linking CXX executable tests/native/aether_native_tests
+BUILD_EXIT_CODE: 0
+WARNING_LINES: 0
+
+ASAN+UBSAN (-fsanitize=address,undefined -fno-sanitize-recover=all)
+BUILD_EXIT_CODE: 0
+TEST_EXIT_CODE: 0
+SANITIZER_REPORTS: 0
+31 tests, 0 failures
+Scope: host build with bundled offline shims (not an Android NDK build).

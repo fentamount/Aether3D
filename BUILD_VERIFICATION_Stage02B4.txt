@@ -1,0 +1,70 @@
+Aether3D — Stage 02B-4 Build Verification
+Date: 2026-12-28
+Source base: Aether3D-Stage02B3-source.zip
+Stage: Surface Knife Path + Plane Bisect (closing Stage 02B)
+
+Execution policy
+- Per request, no baseline build was run before editing.
+- Added the modular KnifeOps header, implementation and native test suite; registered both new .cpp files in their respective CMake targets.
+- The eight protected Stage 02B-3 source/test files were compared byte-for-byte against the input archive and were not modified.
+
+Environment
+- GNU C++ compiler: GCC 14.2.0
+- CMake: 3.31.6
+- Ninja: 1.12.1
+- Host: x86-64 Linux sandbox
+
+Fallback strict build
+Command:
+  cmake -S . -B build-stage02b4-fallback -G Ninja \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror'
+  cmake --build build-stage02b4-fallback -j2
+  ./build-stage02b4-fallback/tests/native/aether_native_tests
+
+Result:
+- Configure: PASS
+- Build: PASS; -Wall -Wextra -Werror; zero warnings
+- Native tests: 98 tests, 0 failures
+- Test process exit code: 0
+- Final captured test output: 98 tests, 0 failures
+
+Fallback ASan/UBSan build
+Command:
+  cmake -S . -B build-stage02b4-asan -G Ninja \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=ON \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_CXX_FLAGS='-Wall -Wextra -Werror -fsanitize=address,undefined -fno-omit-frame-pointer' \
+    -DCMAKE_EXE_LINKER_FLAGS='-fsanitize=address,undefined' \
+    -DCMAKE_SHARED_LINKER_FLAGS='-fsanitize=address,undefined'
+  cmake --build build-stage02b4-asan -j2
+  ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 \
+    UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1 \
+    ./build-stage02b4-asan/tests/native/aether_native_tests
+
+Result:
+- Configure: PASS
+- Build: PASS; strict warnings and address/undefined sanitizers enabled
+- Native tests: 98 tests, 0 failures
+- ASan leak detection: enabled; no diagnostics
+- UBSan: halt-on-error enabled; no diagnostics
+- Test process exit code: 0
+
+Upstream dependency mode (pending)
+Attempted command:
+  cmake -S . -B build-stage02b4-upstream -G Ninja \
+    -DAETHER_BUILD_TESTS=ON \
+    -DAETHER_USE_BUNDLED_FALLBACK_DEPS=OFF \
+    -DCMAKE_BUILD_TYPE=Debug \
+    -DCMAKE_CXX_FLAGS='-Werror'
+
+Result:
+- Configure stopped during FetchContent while cloning GLM tag 1.0.1.
+- Error: Could not resolve host: github.com
+- No upstream-mode compilation or test run occurred. This is recorded as pending due to sandbox DNS/network access, not as a code-pass or code-failure claim.
+
+Not run
+- Android NDK/Gradle compilation and Android device/runtime checks were not available in this host-only verification.

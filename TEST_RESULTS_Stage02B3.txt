@@ -1,0 +1,53 @@
+Aether3D — Stage 02B-3 Native Test Results
+Date: 2026-12-28
+
+Aggregate result
+  84 tests, 0 failures, EXIT_CODE: 0
+  Legacy baseline: 71 tests (untouched)
+  New Stage 02B-3 tests: 13 (12 required scenario tests + 1 seeded stress test)
+
+New tests
+  1. LoopCut.ClosedRingOnCubeSingleAndMultiCut
+  2. LoopCut.OpenRingOnSheetPreservesBoundaries
+  3. LoopCut.OpenRingSplicesAdjacentNonQuadEndCapNoTJunction
+  4. LoopCut.PreservesSeamAndCreaseAndRejectsTriangleOnlySeed
+  5. Bridge.TwoOpenCubeShellsClosedLoopWithSegmentsAndTwist
+  6. Bridge.TwoOpenEdgePathsIntoManifoldRibbon
+  7. Bridge.UnequalVertexCountClosedLoopsRemainsWatertight
+  8. Bridge.RejectsMismatchedOpenClosedOrNonBoundaryWithRollback
+  9. Spin.ProfileLatheWithPolesFormsClosedUVSphere
+ 10. Spin.FaceProfileFull360FormsWatertightTorus
+ 11. Spin.FaceRegionPartial90DegElbowOnCubeAndSheet
+ 12. Spin.RejectsInvalidAxisOrFull360WithLessThanThreeSteps
+ 13. Stress.SeededRandomizedLoopCutBridgeAndSpinMaintainInvariants
+
+Stress coverage
+  - 24 deterministic randomized Loop Cut cases (1–3 cuts, slide in [-0.75, 0.75]).
+  - 12 deterministic randomized Bridge cases (1–3 segments, twist 0 or 1).
+  - 16 deterministic randomized Spin cases (6–16 steps, full 360-degree pole profile with small radius jitter).
+  - Total: 52 operator executions; all accepted cases passed the respective topology, manifold, Euler, volume, UV and/or GPU-index assertions.
+  - PRNG seed: 0xA37E3D3U.
+
+Assertions exercised by scenario suite
+  - Exact Loop Cut cube counts: K=1 -> V/E/F 12/20/10; K=3 -> 20/36/18.
+  - Open-loop boundary delta: 2 * cuts.
+  - Non-quad cap splice: cap vertex insertion, zero boundary/non-manifold/winding defects, Euler 2.
+  - Bridge: watertight shells and ribbons, unequal loop cardinalities, rejection/rollback for invalid selection.
+  - Spin: pole reuse and sphere-like positive volume; torus Euler 0; partial elbow Euler 2 and positive signed volume; invalid-axis / insufficient-step rollback.
+  - Finite UV data, topology reports and GPU index completeness are checked in the corresponding cases.
+
+Executed test binaries
+  1. build-stage02b3-debug/tests/native/aether_native_tests
+     84 tests, 0 failures; EXIT_CODE: 0.
+  2. build-stage02b3-fallback/tests/native/aether_native_tests
+     ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
+     UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+     84 tests, 0 failures; EXIT_CODE: 0; no sanitizer diagnostics.
+
+Legacy source integrity
+  ModelingOps.cpp: unchanged
+  MeshCleanupOps.cpp: unchanged
+  InsetExtrudeOps.cpp: unchanged
+  GeometryTopologyTests.cpp: unchanged
+  ModelingOpsTests.cpp: unchanged
+  InsetExtrudeOpsTests.cpp: unchanged
